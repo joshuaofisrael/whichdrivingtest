@@ -7,7 +7,17 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from config import ADSENSE_PUB, CF_BEACON_TOKEN, CHECKED_LABEL, DOMAIN, GA4_ID, NOINDEX, PUBLISHED, SITE
+from config import (
+    ADSENSE_PUB,
+    CF_BEACON_TOKEN,
+    CHECKED_LABEL,
+    DOMAIN,
+    EDITORIAL_TEAM,
+    GA4_ID,
+    NOINDEX,
+    PUBLISHED,
+    SITE,
+)
 from geo import REGIONS, region_groups
 
 BANNER = (
@@ -124,7 +134,7 @@ def article_schema(headline, path, about=None, published=None):
         "headline": headline,
         "datePublished": stamp,
         "dateModified": stamp,
-        "author": {"@type": "Organization", "name": SITE, "url": DOMAIN + "/"},
+        "author": {"@type": "Organization", "name": EDITORIAL_TEAM, "url": DOMAIN + "/about/"},
         "publisher": {
             "@type": "Organization",
             "name": SITE,
@@ -238,7 +248,10 @@ def picker_html(published):
 
 
 def byline(checked=None):
-    return f'<p class="byline">By {esc(SITE)}. Last checked {esc(checked or CHECKED_LABEL)}.</p>'
+    return (
+        f'<p class="byline">By the {esc(EDITORIAL_TEAM)}. '
+        f"Last checked {esc(checked or CHECKED_LABEL)}.</p>"
+    )
 
 
 def adsense_html():

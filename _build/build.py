@@ -13,7 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import ADSENSE_ADS_TXT, CHECKED_LABEL, DOMAIN, INDEXNOW_KEY, NOINDEX, PUBLISHED, SITE
 from content import all_pages, uncovered_phrase
-from geo import STATES
+from geo import BY_SLUG, STATES
 from render import page, picker_html, _is_thin
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -251,9 +251,22 @@ def write_ads_txt():
         fh.write("")  # AdSense detached 21 Nov 2026 until the account is approved (see seo-central/site-seo-rules.md). Do not re-add.
 
 
+def refuse_stub_pages(pages, published):
+    """A state with no official source never gets an article, including a coming soon stub."""
+    published_slugs = set(published)
+    for item in pages:
+        rel = item["path"].strip("/")
+        if not rel or rel == "404.html":
+            continue
+        slug = rel.split("/")[0]
+        if slug in BY_SLUG and slug not in published_slugs:
+            raise SystemExit(f"refusing to publish an uncovered state page: {item['path']}")
+
+
 def main():
     states = load_states()
     pages, report, published = all_pages(states)
+    refuse_stub_pages(pages, published)
     clean_output()
     picker = picker_html(published)
     note = uncovered_phrase(report["missing_states"])
@@ -290,6 +303,9 @@ def main():
         "noindex": NOINDEX,
         "checked": CHECKED_LABEL,
     }
+    for slug, _name, _region in STATES:
+        if slug not in published and os.path.isdir(os.path.join(ROOT, slug)):
+            raise SystemExit(f"uncovered state directory was written: {slug}")
     with open(report_path, "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)
         fh.write("\n")

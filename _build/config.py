@@ -4,6 +4,8 @@
 # noindex meta. datePublished is this constant, never the build clock.
 
 SITE = "Which Driving Test"
+# Bylines and Article authors. The site brand stays SITE. Never a personal name.
+EDITORIAL_TEAM = "Which Driving Test editorial team"
 DOMAIN = "https://whichdrivingtest.com"
 CONTACT = "joshuaofisrael@gmail.com"
 
@@ -49,8 +51,10 @@ LASTMOD_OVERRIDES = {
     "guides/teen-licensing/": "2026-11-20",
     "guides/road-test-automatic-fails/": "2026-11-20",
     "guides/permit-test-questions-by-state/": "2026-11-19",
-    "": "2026-11-21",
-    "states/": "2026-11-20",
+    "": "2026-12-06",
+    "states/": "2026-12-06",
+    "about/": "2026-12-06",
+    "methodology/": "2026-12-06",
     # License-transfer deadline check, 21 Nov 2026.
     "guides/": "2026-11-21",
     "guides/license-transfer-deadlines/": "2026-11-21",

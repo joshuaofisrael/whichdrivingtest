@@ -3,6 +3,8 @@
 import json
 import os
 import re
+from datetime import date
+from urllib.parse import urlparse
 
 from config import LASTMOD_OVERRIDES
 from geo import BORDERS, BY_SLUG, EDL_SLUGS, REGIONS, RELATED, STATES, in_place, name_of, region_groups
@@ -212,25 +214,134 @@ def ready_topics(st):
     }
 
 
+FACT_STRING_KEYS = (
+    "permit_age",
+    "license_age",
+    "full_license_age",
+    "written_required",
+    "written_detail",
+    "road_required",
+    "road_detail",
+    "supervised_hours",
+    "holding_period",
+    "transfer_summary",
+    "real_id_summary",
+    "teen_summary",
+    "curfew",
+    "passengers",
+)
+
+# A state article is not a placeholder. These phrases are never a confirmed fact.
+STUB_PHRASES = (
+    "coming soon",
+    "not yet covered",
+    "could not be quoted",
+    "placeholder",
+)
+
+
+def iter_urls(st):
+    found = []
+
+    def walk(obj):
+        if isinstance(obj, dict):
+            for key, val in obj.items():
+                if isinstance(val, str) and val.startswith("http") and (key == "url" or key.endswith("url")):
+                    found.append(val)
+                else:
+                    walk(val)
+        elif isinstance(obj, list):
+            for item in obj:
+                walk(item)
+
+    walk(st)
+    return found
+
+
+def is_official_url(url):
+    host = (urlparse(url).hostname or "").lower().rstrip(".")
+    return host.endswith(".gov") or host.endswith(".mil") or host.endswith(".us")
+
+
+def official_urls(st):
+    return [url for url in iter_urls(st) if is_official_url(url)]
+
+
+def is_stub_text(text):
+    low = re.sub(r"\s+", " ", text or "").strip().lower()
+    if not low:
+        return True
+    return any(phrase in low for phrase in STUB_PHRASES)
+
+
+def confirmed_fact_texts(st):
+    texts = []
+    for key in FACT_STRING_KEYS:
+        val = st.get(key)
+        if isinstance(val, str) and val.strip() and not is_stub_text(val):
+            texts.append(val.strip())
+    for doc in st.get("documents") or []:
+        if not isinstance(doc, dict):
+            continue
+        blob = " ".join(part for part in (doc.get("item"), doc.get("summary")) if part)
+        if blob and not is_stub_text(blob):
+            texts.append(blob)
+    for fee in st.get("fees") or []:
+        if not isinstance(fee, dict):
+            continue
+        blob = " ".join(part for part in (fee.get("item"), fee.get("amount")) if part)
+        if blob and not is_stub_text(blob):
+            texts.append(blob)
+    return texts
+
+
+def valid_checked(st):
+    """A blank checked field uses the corpus date. An explicit date must be a real past or present day."""
+    raw = st.get("checked")
+    if raw in (None, ""):
+        return True
+    if not isinstance(raw, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        return False
+    return raw <= date.today().isoformat()
+
+
+def shown_checked(st, override=None):
+    """Visible checked label. An explicit page override wins, then the state record, else the corpus date."""
+    if override:
+        return override
+    raw = st.get("checked") if isinstance(st, dict) else None
+    if isinstance(raw, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        return label_for_iso(raw)
+    return None
+
+
 def publishable(st):
+    """Publish a state only with an official source, a real fact, and a usable checked date.
+
+    Massachusetts, Illinois, Colorado, and New York stay unpublished while their
+    records have no quotable official page. A coming soon line is not a fact.
+    """
     if st.get("slug") not in BY_SLUG:
         return False
-    if not any(st.get(k) for k in URL_KEYS):
+    if not official_urls(st):
         return False
-    keys = (
-        "permit_age",
-        "license_age",
-        "full_license_age",
-        "written_required",
-        "road_required",
-        "supervised_hours",
-        "documents",
-        "fees",
-        "transfer_summary",
-        "real_id_summary",
-        "teen_summary",
-    )
-    return any(st.get(k) for k in keys)
+    if not confirmed_fact_texts(st):
+        return False
+    if not valid_checked(st):
+        return False
+    return True
+
+
+def skip_reason(st):
+    if st.get("slug") not in BY_SLUG:
+        return "unknown state"
+    if not official_urls(st):
+        return "no official licensing source"
+    if not confirmed_fact_texts(st):
+        return "no confirmed official facts"
+    if not valid_checked(st):
+        return "missing or invalid checked date"
+    return "not enough confirmed official facts"
 
 
 def nearby(slug, published):
@@ -491,7 +602,7 @@ def state_page(st, topics, published):
         fee_cell = esc(missing()) + " No dollar amount is shown."
     rows.append(("Fees", fee_cell))
     inner = [
-        f"<p>This is a short guide to the driving test and license rules in {esc(place)}. It is written from {esc(agency)} pages opened on {esc(CHECKED_LABEL)}.</p>",
+        f"<p>This is a short guide to the driving test and license rules in {esc(place)}. It is written from {esc(agency)} pages opened on {esc(shown_checked(st) or CHECKED_LABEL)}.</p>",
     ]
     if st["slug"] == "alabama":
         inner.append(
@@ -537,7 +648,15 @@ def state_page(st, topics, published):
     if topic_bits:
         inner.append("<h2>Guides for this state</h2><ul>" + "".join(topic_bits) + "</ul>")
     faqs = state_faqs(st)
-    body = frame(h1, crumbs, "".join(inner), faqs, sources_for(st), related_for(st, topics, published))
+    body = frame(
+        h1,
+        crumbs,
+        "".join(inner),
+        faqs,
+        sources_for(st),
+        related_for(st, topics, published),
+        checked=shown_checked(st),
+    )
     return finish(path, title, description, None, body, h1, crumbs, faqs, name)
 
 
@@ -739,7 +858,7 @@ def permit_page(st, topics, published):
             faqs,
             sources_for(st),
             related_for(st, topics, published, "permit"),
-            checked=checked,
+            checked=shown_checked(st, checked),
         )
         return finish(path, title, description, None, body, h1, crumbs, faqs, f"{name} learner permit")
     inner = [
@@ -786,7 +905,15 @@ def permit_page(st, topics, published):
             else "Supervised driving hours were not clearly published on the pages we checked.",
         ),
     ]
-    body = frame(h1, crumbs, "".join(inner), faqs, sources_for(st), related_for(st, topics, published, "permit"))
+    body = frame(
+        h1,
+        crumbs,
+        "".join(inner),
+        faqs,
+        sources_for(st),
+        related_for(st, topics, published, "permit"),
+        checked=shown_checked(st),
+    )
     return finish(path, which_title(name, "learner permit to get"), description, None, body, h1, crumbs, faqs, f"{name} learner permit")
 
 
@@ -829,7 +956,15 @@ def written_page(st, topics, published):
         ),
     ]
     checked = label_for_iso(LASTMOD_OVERRIDES[path]) if st["slug"] == "alabama" and path in LASTMOD_OVERRIDES else None
-    body = frame(h1, crumbs, "".join(inner), faqs, sources_for(st), related_for(st, topics, published, "written-test"), checked=checked)
+    body = frame(
+        h1,
+        crumbs,
+        "".join(inner),
+        faqs,
+        sources_for(st),
+        related_for(st, topics, published, "written-test"),
+        checked=shown_checked(st, checked),
+    )
     return finish(path, which_title(name, "written test to take"), description, None, body, h1, crumbs, faqs, f"{name} written test")
 
 
@@ -862,7 +997,7 @@ def road_page(st, topics, published):
             faqs,
             sources,
             related_for(st, topics, published, "road-test"),
-            checked=checked,
+            checked=shown_checked(st, checked),
         )
         return finish(path, title, description, None, body, h1, crumbs, faqs, f"{name} road test")
     inner = [
@@ -897,7 +1032,15 @@ def road_page(st, topics, published):
             else f"A scheduling link was not confirmed. Start at the {short_of(st)} site.",
         ),
     ]
-    body = frame(h1, crumbs, "".join(inner), faqs, sources_for(st), related_for(st, topics, published, "road-test"))
+    body = frame(
+        h1,
+        crumbs,
+        "".join(inner),
+        faqs,
+        sources_for(st),
+        related_for(st, topics, published, "road-test"),
+        checked=shown_checked(st),
+    )
     return finish(path, which_title(name, "road test to schedule"), description, None, body, h1, crumbs, faqs, f"{name} road test")
 
 
@@ -937,7 +1080,15 @@ def realid_page(st, topics, published):
             else "The federal guide names the five Enhanced Driver License states. Confirm any card mark with the state agency.",
         ),
     ]
-    body = frame(h1, crumbs, "".join(inner), faqs, sources_for(st), related_for(st, topics, published, "real-id"))
+    body = frame(
+        h1,
+        crumbs,
+        "".join(inner),
+        faqs,
+        sources_for(st),
+        related_for(st, topics, published, "real-id"),
+        checked=shown_checked(st),
+    )
     return finish(path, which_title(name, "REAL ID to request"), description, "realid", body, h1, crumbs, faqs, f"{name} REAL ID")
 
 
@@ -965,7 +1116,15 @@ def fees_page(st, topics, published):
         ),
     ]
     checked = label_for_iso(LASTMOD_OVERRIDES[path]) if st["slug"] == "alabama" and path in LASTMOD_OVERRIDES else None
-    body = frame(h1, crumbs, "".join(inner), faqs, sources_for(st), related_for(st, topics, published, "fees"), checked=checked)
+    body = frame(
+        h1,
+        crumbs,
+        "".join(inner),
+        faqs,
+        sources_for(st),
+        related_for(st, topics, published, "fees"),
+        checked=shown_checked(st, checked),
+    )
     return finish(path, which_title(name, "license fee to pay"), description, None, body, h1, crumbs, faqs, f"{name} license fees")
 
 
@@ -1077,7 +1236,15 @@ def transfer_page(st, topics, published):
     related = related_for(st, topics, published, "transfer")
     if stamp == "2026-11-21":
         related = [("/guides/license-transfer-deadlines/", "License transfer deadlines by state")] + related
-    body = frame(h1, crumbs, "".join(x for x in inner if x), faqs, sources_for(st), related, checked=checked)
+    body = frame(
+        h1,
+        crumbs,
+        "".join(x for x in inner if x),
+        faqs,
+        sources_for(st),
+        related,
+        checked=shown_checked(st, checked),
+    )
     return pack(
         path,
         which_title(name, "license to transfer"),
@@ -1186,7 +1353,15 @@ def teen_page(st, topics, published):
     related = related_for(st, topics, published, "teen")
     if st["slug"] == "alaska":
         related = [("/guides/license-transfer-deadlines/", "License transfer deadlines by state")] + related
-    body = frame(h1, crumbs, "".join(x for x in inner if x), faqs, sources_for(st), related, checked=checked)
+    body = frame(
+        h1,
+        crumbs,
+        "".join(x for x in inner if x),
+        faqs,
+        sources_for(st),
+        related,
+        checked=shown_checked(st, checked),
+    )
     return finish(path, which_title(name, "teen license to get"), description, None, body, h1, crumbs, faqs, f"{name} teen licensing")
 
 
@@ -1217,8 +1392,8 @@ def home_page(states):
             st = by_slug.get(slug)
             if not st:
                 items.append(
-                    f'<li class="card" data-state="{esc(name)}"><h3>{esc(name)}</h3>'
-                    "<p>Not yet covered. The official site could not be quoted.</p></li>"
+                    f'<li class="card uncovered-state" data-state="{esc(name)}"><h3>{esc(name)}</h3>'
+                    "<p>Not yet covered. The official site could not be quoted. No article is published.</p></li>"
                 )
                 continue
             age = f"Permit: {esc(st['permit_age'])}" if st.get("permit_age") else "Official guide"
@@ -1309,12 +1484,16 @@ def states_index(states):
                 note = f" Permit: {esc(age)}." if age else ""
                 lis.append(f'<li data-state="{esc(name)}"><a href="/{esc(slug)}/">{esc(name)}</a>.{note}</li>')
             else:
-                lis.append(f'<li data-state="{esc(name)}">{esc(name)}. Not yet covered. The official site could not be quoted.</li>')
+                lis.append(
+                    f'<li class="uncovered-state" data-state="{esc(name)}">{esc(name)}. '
+                    "Not yet covered. The official site could not be quoted. No article is published.</li>"
+                )
         blocks.append(f'<h2 id="{region.lower()}">{esc(region)}</h2><ul class="cols">{"".join(lis)}</ul>')
     inner_core = (
         "<p>Choose the state where you will apply. Each link opens a guide built from that state's licensing agency. "
         f"Checked {esc(CHECKED_LABEL)}.</p>"
         + missing_html(states)
+        + "<p>A name on this list with no link has no article. The Which Driving Test editorial team adds a state only after an official licensing page can be quoted, and the guide shows the day that page was checked. This directory does not publish a coming soon page for a missing state.</p>"
         + '<label for="state-filter">Filter states</label>'
         '<input id="state-filter" class="filter" type="search" placeholder="Type a state name" autocomplete="off">'
         + "".join(blocks)
@@ -2143,6 +2322,7 @@ def static_pages(published_states):
             """
 <h2>What this site is</h2>
 <p>Which Driving Test is an independent guide to state driving tests and license rules. It explains the learner permit, the written test, the road test, REAL ID documents, published fees, moving a license from another state, and teen graduated licensing. A state guide is published only when that state's own licensing page can be quoted. It is not affiliated with any DMV.</p>
+<p>These guides are written by the Which Driving Test editorial team. A state page is added only when an official licensing agency page can be quoted, and the guide shows the day that source was checked. A state whose official pages could not be quoted is named on the directory and has no article. This site does not publish a coming soon page for a missing state.</p>
 """
             + note
             + """
@@ -2174,6 +2354,7 @@ def static_pages(published_states):
 <p>A dollar amount is copied only when the official page prints it. Ages and practice hours are included only when the official page states them. Document lists are shortened and linked. They are not a full legal extract of the handbook.</p>
 <h2>Dates</h2>
 <p>The checked date is the day we opened the official page. We do not refresh that date unless the page was opened again. Rules change, so the agency page wins.</p>
+<p>The Which Driving Test editorial team does not publish a state article until an official licensing page can be quoted. The guide then shows the day that page was checked. A state that cannot be quoted is named on the directory and has no article.</p>
 """,
             legal=False,
         )
@@ -2379,7 +2560,7 @@ def all_pages(states):
             continue
         seen.add(slug)
         if not publishable(st):
-            report["skipped"].append({"slug": slug, "reason": "not enough confirmed official facts"})
+            report["skipped"].append({"slug": slug, "reason": skip_reason(st)})
             continue
         topics = ready_topics(st)
         st["_topics"] = topics
