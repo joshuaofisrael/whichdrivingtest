@@ -20,19 +20,19 @@
   "skipped": [
     {
       "slug": "colorado",
-      "reason": "not enough confirmed official facts"
+      "reason": "no official licensing source"
     },
     {
       "slug": "illinois",
-      "reason": "not enough confirmed official facts"
+      "reason": "no official licensing source"
     },
     {
       "slug": "massachusetts",
-      "reason": "not enough confirmed official facts"
+      "reason": "no official licensing source"
     },
     {
       "slug": "new-york",
-      "reason": "not enough confirmed official facts"
+      "reason": "no official licensing source"
     }
   ],
   "noindex": false,

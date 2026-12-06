@@ -40,6 +40,7 @@ footer.site{background:var(--navy);color:#eef3f6;padding:1.5rem 0;margin-top:2re
   table.facts th{width:42%}
 }
 .uncovered{margin:.2rem 0 .6rem}
+.uncovered-state{color:var(--muted)}
 .consent{position:fixed;right:1rem;bottom:1rem;z-index:40;max-width:26rem;background:#fff;color:var(--ink);border:2px solid var(--navy);border-radius:10px;padding:.8rem 1rem;box-shadow:0 8px 24px rgba(11,57,84,.18)}
 .consent p{margin:.35rem 0}
 .consent-actions{display:flex;flex-wrap:wrap;gap:.5rem}

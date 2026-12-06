@@ -10,8 +10,9 @@ import sys
 from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from config import ADSENSE_ADS_TXT, ADSENSE_PUB, CF_BEACON_TOKEN, DOMAIN, GA4_ID, INDEXNOW_KEY, LASTMOD_OVERRIDES, NOINDEX, PUBLISHED
-from geo import BY_SLUG
+from config import ADSENSE_ADS_TXT, ADSENSE_PUB, CF_BEACON_TOKEN, DOMAIN, EDITORIAL_TEAM, GA4_ID, INDEXNOW_KEY, LASTMOD_OVERRIDES, NOINDEX, PUBLISHED
+from content import publishable
+from geo import BY_SLUG, STATES
 
 # Paths in _build/thin-noindex.txt are intentionally noindex (AdSense low-value-content fix, 20 Nov 2026).
 import os as _os
@@ -187,6 +188,11 @@ def main():
             issue(f"affiliation {rel}")
         if UNCOVERED not in text:
             issue(f"uncovered {rel}")
+        if rel != "404.html" and top not in LEGAL:
+            if 'class="byline"' not in text or EDITORIAL_TEAM not in text:
+                issue(f"byline {rel}")
+        elif 'class="byline"' in text and EDITORIAL_TEAM not in text:
+            issue(f"byline {rel}")
         for img in re.finditer(r"<img\b[^>]*>", text, flags=re.I):
             window = text[max(0, img.start() - 400) : img.end()]
             if 'href="/image-policy/' not in window:
@@ -300,6 +306,78 @@ def main():
     sample = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     if "google-adsense-account" in sample or "adsbygoogle.js" in sample:
         issue("adsense-tag-present")
+    states_path = os.path.join(os.path.dirname(__file__), "data", "states.json")
+    by_data = {}
+    if os.path.isfile(states_path):
+        with open(states_path, encoding="utf-8") as fh:
+            by_data = {st["slug"]: st for st in json.load(fh)}
+    sm = open(sm_path, encoding="utf-8").read() if os.path.isfile(sm_path) else ""
+    llms = open(os.path.join(ROOT, "llms.txt"), encoding="utf-8").read() if os.path.isfile(os.path.join(ROOT, "llms.txt")) else ""
+    states_html_path = os.path.join(ROOT, "states", "index.html")
+    states_html = open(states_html_path, encoding="utf-8").read() if os.path.isfile(states_html_path) else ""
+    if "no article" not in states_html.lower():
+        issue("states-directory-not-honest")
+    if "coming soon page" not in states_html:
+        issue("states-directory-allows-placeholder")
+    joined = "\n".join(open(f, encoding="utf-8").read() for f in files)
+    for slug, name, _region in STATES:
+        record = by_data.get(slug)
+        covered = bool(record and publishable(record))
+        directory = os.path.join(ROOT, slug)
+        hub = os.path.join(directory, "index.html")
+        if covered:
+            if not os.path.isfile(hub):
+                issue(f"missing-published-state {slug}")
+            else:
+                hub_html = open(hub, encoding="utf-8").read()
+                if "Last checked" not in hub_html:
+                    issue(f"state-no-checked-date {slug}")
+                if ".gov" not in hub_html and ".mil" not in hub_html and ".us" not in hub_html:
+                    issue(f"state-no-official-source {slug}")
+            continue
+        if os.path.isdir(directory):
+            issue(f"stub-state-dir {slug}")
+        if f"{DOMAIN}/{slug}/" in sm:
+            issue(f"stub-state-sitemap {slug}")
+        if f'href="/{slug}/"' in joined:
+            issue(f"stub-state-link {slug}")
+        if f"]({DOMAIN}/{slug}/)" in llms:
+            issue(f"stub-state-llms {slug}")
+        if name not in states_html:
+            issue(f"directory-omits-uncovered {name}")
+    stub = {
+        "slug": "massachusetts",
+        "name": "Massachusetts",
+        "permit_age": "Coming soon",
+        "agency_home": "https://www.mass.gov/",
+    }
+    if publishable(stub):
+        issue("stub-would-publish")
+    empty = {"slug": "illinois", "name": "Illinois", "permit_age": "Not yet covered. The official site could not be quoted."}
+    if publishable(empty):
+        issue("empty-would-publish")
+    unofficial = {
+        "slug": "colorado",
+        "permit_age": "You must be at least 15 years old.",
+        "permit_age_url": "https://example.com/dmv",
+    }
+    if publishable(unofficial):
+        issue("unofficial-would-publish")
+    future = {
+        "slug": "new-york",
+        "permit_age": "You must be at least 16 years old.",
+        "permit_age_url": "https://dmv.ny.gov/permit",
+        "checked": "2099-01-01",
+    }
+    if publishable(future):
+        issue("future-checked-would-publish")
+    official = {
+        "slug": "vermont",
+        "permit_age": "You must be at least 15 years old.",
+        "permit_age_url": "https://dmv.vermont.gov/licenses",
+    }
+    if not publishable(official):
+        issue("official-state-blocked")
     print("files", len(files), "issues", BAD)
     sys.exit(1 if BAD else 0)
 
