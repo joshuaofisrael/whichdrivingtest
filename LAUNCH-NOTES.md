@@ -40,4 +40,4 @@ When whichdrivingtest.com answers on the apex, ping IndexNow:
 
 Cloudflare Web Analytics uses the public beacon token in `CF_BEACON_TOKEN`. The script is `https://static.cloudflareinsights.com/beacon.min.js` with `data-cf-beacon='{"token": "..."}'`. It is written on every page only when `NOINDEX` is false.
 
-Google Analytics 4 loads only after Accept on the consent banner. Consent Mode v2 defaults are denied. Cookie settings in the footer reopens the banner. The privacy page names Google Analytics 4 and Cloudflare Web Analytics.
+Google Analytics 4 loads on every visit. Consent Mode v2 denies analytics storage in the EEA, the UK, and Switzerland until Accept, and grants it elsewhere unless the visitor rejects. A stored Reject wins. Cookie settings in the footer reopens the banner. The privacy page names Google Analytics 4 and Cloudflare Web Analytics.

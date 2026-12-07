@@ -14,15 +14,30 @@ gtag('consent','default',{
   ad_user_data:'denied',
   ad_personalization:'denied',
   analytics_storage:'denied',
-  functionality_storage:'denied',
-  personalization_storage:'denied',
-  security_storage:'granted',
+  region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
   wait_for_update:500
 });
-gtag('set','ads_data_redaction',true);
-gtag('set','url_passthrough',true);
+gtag('consent','default',{
+  ad_storage:'denied',
+  ad_user_data:'denied',
+  ad_personalization:'denied',
+  analytics_storage:'granted'
+});
+try {
+  var wdtConsent = localStorage.getItem('wdt-consent');
+  if (wdtConsent === 'denied') {
+    gtag('consent','update',{analytics_storage:'denied'});
+  } else if (wdtConsent === 'granted') {
+    gtag('consent','update',{analytics_storage:'granted'});
+  }
+} catch (e) {}
 </script>
-<script src="/assets/consent.js" defer data-ga4-id="G-CZDQRN3V8F" data-ga4-loader="https://www.googletagmanager.com/gtag/js"></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "eac63f2b5dbc4539a2d95249baab6472"}'></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CZDQRN3V8F"></script>
+<script>
+gtag('js', new Date());
+gtag('config','G-CZDQRN3V8F');
+</script>
+<script src="/assets/consent.js" defer></script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "eac63f2b5dbc4539a2d95249baab6472"}'></script>
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap"><a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#0b3954"/><rect x="8" y="34" width="48" height="16" rx="3" fill="#e7f5ee"/><rect x="14" y="40" width="8" height="4" rx="1" fill="#f0b429"/><rect x="28" y="40" width="8" height="4" rx="1" fill="#f0b429"/><rect x="42" y="40" width="8" height="4" rx="1" fill="#f0b429"/><circle cx="32" cy="20" r="8" fill="none" stroke="#f0b429" stroke-width="4"/></svg><span>Which Driving Test</span></a><nav class="main" aria-label="Main"><a href="/">Home</a><a href="/states/">States</a><a href="/guides/how-to-use/">How to use</a><a href="/guides/real-id/">REAL ID</a></nav><div class="jump"><label for="state-jump">State</label><select id="state-jump"><option value="">Choose a state</option><optgroup label="Northeast"><option value="/connecticut/">Connecticut</option><option value="/maine/">Maine</option><option value="/new-hampshire/">New Hampshire</option><option value="/new-jersey/">New Jersey</option><option value="/pennsylvania/">Pennsylvania</option><option value="/rhode-island/">Rhode Island</option><option value="/vermont/">Vermont</option></optgroup><optgroup label="Midwest"><option value="/indiana/">Indiana</option><option value="/iowa/">Iowa</option><option value="/kansas/">Kansas</option><option value="/michigan/">Michigan</option><option value="/minnesota/">Minnesota</option><option value="/missouri/">Missouri</option><option value="/nebraska/">Nebraska</option><option value="/north-dakota/">North Dakota</option><option value="/ohio/">Ohio</option><option value="/south-dakota/">South Dakota</option><option value="/wisconsin/">Wisconsin</option></optgroup><optgroup label="South"><option value="/alabama/">Alabama</option><option value="/arkansas/">Arkansas</option><option value="/delaware/">Delaware</option><option value="/district-of-columbia/">District of Columbia</option><option value="/florida/">Florida</option><option value="/georgia/">Georgia</option><option value="/kentucky/">Kentucky</option><option value="/louisiana/">Louisiana</option><option value="/maryland/">Maryland</option><option value="/mississippi/">Mississippi</option><option value="/north-carolina/">North Carolina</option><option value="/oklahoma/">Oklahoma</option><option value="/south-carolina/">South Carolina</option><option value="/tennessee/">Tennessee</option><option value="/texas/">Texas</option><option value="/virginia/">Virginia</option><option value="/west-virginia/">West Virginia</option></optgroup><optgroup label="West"><option value="/alaska/">Alaska</option><option value="/arizona/">Arizona</option><option value="/california/">California</option><option value="/hawaii/">Hawaii</option><option value="/idaho/">Idaho</option><option value="/montana/">Montana</option><option value="/nevada/">Nevada</option><option value="/new-mexico/">New Mexico</option><option value="/oregon/">Oregon</option><option value="/utah/">Utah</option><option value="/washington/">Washington</option><option value="/wyoming/">Wyoming</option></optgroup></select></div></div></header>
 <main id="main" class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/maine/">Maine</a></li><li aria-current="page">Learner permit</li></ol></nav><article class="prose wide"><h1>Maine learner permit requirements</h1>
@@ -31,6 +46,6 @@ gtag('set','url_passthrough',true);
 <p class="uncovered">Massachusetts, Illinois, Colorado, and New York are not yet covered because the official sites could not be quoted.</p>
 <p class="flinks"><a href="/about/">About</a> | <a href="/methodology/">Sources and methods</a> | <a href="/image-policy/">Image policy</a> | <a href="/terms/">Terms of use</a> | <a href="/privacy/">Privacy</a> | <a href="/disclaimer/">Disclaimer</a> | <a href="/ad-disclosure/">Advertising disclosure</a> | <a href="/copyright/">Copyright and DMCA</a> | <a href="/contact/">Contact</a> | <a href="/privacy/#cookies" id="cookie-settings">Cookie settings</a></p>
 </div></footer>
-<div id="consent-banner" class="consent" role="region" aria-label="Cookie settings" hidden><p id="consent-title"><strong>Cookie settings</strong></p><p>Cloudflare Web Analytics loads without cookies. Google Analytics 4 stays off unless you accept. <a href="/privacy/#cookies">Privacy</a></p><p class="consent-actions"><button type="button" id="consent-accept">Accept</button> <button type="button" id="consent-reject">Reject</button></p></div>
+<div id="consent-banner" class="consent" role="region" aria-label="Cookie settings" hidden><p id="consent-title"><strong>Cookie settings</strong></p><p>Cloudflare Web Analytics loads without cookies. Google Analytics loads on every visit. In the EEA, the UK, and Switzerland, analytics cookies are set only after Accept. Elsewhere, analytics is on until you reject. <a href="/privacy/#cookies">Privacy</a></p><p class="consent-actions"><button type="button" id="consent-accept">Accept</button> <button type="button" id="consent-reject">Reject</button></p></div>
 <script src="/assets/site.js?v=2" defer></script>
 </body></html>

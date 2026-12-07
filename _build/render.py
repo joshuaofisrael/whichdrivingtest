@@ -254,8 +254,18 @@ def adsense_html():
     )
 
 
+# EEA is the EU 27 plus Iceland, Liechtenstein, and Norway. GB and CH are added
+# because UK and Swiss visitors get the same denied-by-default analytics storage.
+# The region-specific default must be the first gtag('consent','default') call.
+CONSENT_REGION = (
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
+    "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK",
+    "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+)
+
+
 def analytics_html():
-    """Launch-only analytics. GA4 is consent-gated. The Cloudflare beacon is not."""
+    """Advanced Consent Mode v2. gtag.js loads on every visit. The Cloudflare beacon is separate."""
     if NOINDEX:
         return "<!-- analytics: omitted while NOINDEX is true -->"
     beacon = "<!-- cf-beacon: token missing -->"
@@ -265,6 +275,7 @@ def analytics_html():
             f"data-cf-beacon='{{\"token\": \"{CF_BEACON_TOKEN}\"}}'></script>"
         )
     ga_id = esc(GA4_ID or "")
+    region = ",".join("'" + code + "'" for code in CONSENT_REGION)
     consent = f"""<script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){{dataLayer.push(arguments);}}
@@ -273,15 +284,30 @@ gtag('consent','default',{{
   ad_user_data:'denied',
   ad_personalization:'denied',
   analytics_storage:'denied',
-  functionality_storage:'denied',
-  personalization_storage:'denied',
-  security_storage:'granted',
+  region:[{region}],
   wait_for_update:500
 }});
-gtag('set','ads_data_redaction',true);
-gtag('set','url_passthrough',true);
+gtag('consent','default',{{
+  ad_storage:'denied',
+  ad_user_data:'denied',
+  ad_personalization:'denied',
+  analytics_storage:'granted'
+}});
+try {{
+  var wdtConsent = localStorage.getItem('wdt-consent');
+  if (wdtConsent === 'denied') {{
+    gtag('consent','update',{{analytics_storage:'denied'}});
+  }} else if (wdtConsent === 'granted') {{
+    gtag('consent','update',{{analytics_storage:'granted'}});
+  }}
+}} catch (e) {{}}
 </script>
-<script src="/assets/consent.js" defer data-ga4-id="{ga_id}" data-ga4-loader="https://www.googletagmanager.com/gtag/js"></script>"""
+<script async src="https://www.googletagmanager.com/gtag/js?id={ga_id}"></script>
+<script>
+gtag('js', new Date());
+gtag('config','{ga_id}');
+</script>
+<script src="/assets/consent.js" defer></script>"""
     return consent + beacon
 
 
@@ -291,7 +317,9 @@ def consent_banner():
     return (
         '<div id="consent-banner" class="consent" role="region" aria-label="Cookie settings" hidden>'
         '<p id="consent-title"><strong>Cookie settings</strong></p>'
-        "<p>Cloudflare Web Analytics loads without cookies. Google Analytics 4 stays off unless you accept. "
+        "<p>Cloudflare Web Analytics loads without cookies. Google Analytics loads on every visit. "
+        "In the EEA, the UK, and Switzerland, analytics cookies are set only after Accept. "
+        "Elsewhere, analytics is on until you reject. "
         '<a href="/privacy/#cookies">Privacy</a></p>'
         '<p class="consent-actions"><button type="button" id="consent-accept">Accept</button> '
         '<button type="button" id="consent-reject">Reject</button></p>'

@@ -18,7 +18,7 @@ python3 _build/check.py
 
 `./deploy.sh --launch` is the launch command. It fails until `GA4_ID` in `_build/config.py` is a `G-` measurement id, and it fails if any page lacks the Cloudflare Web Analytics beacon or the GA4 loader. See `LAUNCH-NOTES.md`.
 
-`NOINDEX` in `_build/config.py` is the single launch flag. It is `False` for this launch build, which drops the noindex meta and writes the Cloudflare beacon. The CNAME file and root-relative paths are written either way. `datePublished` is the `PUBLISHED` constant, not the build clock. Google Analytics 4 loads only after the visitor accepts the consent banner.
+`NOINDEX` in `_build/config.py` is the single launch flag. It is `False` for this launch build, which drops the noindex meta and writes the Cloudflare beacon. The CNAME file and root-relative paths are written either way. `datePublished` is the `PUBLISHED` constant, not the build clock. Google Analytics 4 loads on every visit with Consent Mode v2. In the EEA, the UK, and Switzerland, analytics cookies are set only after Accept. Elsewhere, analytics is on until the visitor rejects.
 
 IndexNow: `./indexnow.sh` refuses to ping while `NOINDEX` is true.
 
