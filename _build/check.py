@@ -12,6 +12,7 @@ from urllib.parse import urlparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from config import ADSENSE_ADS_TXT, ADSENSE_PUB, CF_BEACON_TOKEN, DOMAIN, GA4_ID, INDEXNOW_KEY, LASTMOD_OVERRIDES, NOINDEX, PUBLISHED
 from geo import BY_SLUG
+from render import CONSENT_REGION, analytics_html, consent_banner
 
 # Paths in _build/thin-noindex.txt are intentionally noindex (AdSense low-value-content fix, 20 Nov 2026).
 import os as _os
@@ -82,9 +83,18 @@ def load_amounts():
     return out
 
 
+EEA_PLUS = {
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
+    "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK",
+    "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+}
+
+
 def main():
     launch = "--launch" in sys.argv
     amounts = load_amounts()
+    if set(CONSENT_REGION) != EEA_PLUS or len(CONSENT_REGION) != 32:
+        issue("consent-region-list")
     if launch and NOINDEX:
         issue("launch-noindex")
     if launch and not re.fullmatch(r"G-[A-Z0-9]+", GA4_ID or ""):
@@ -196,10 +206,29 @@ def main():
                 issue(f"no-beacon {rel}")
             if CF_BEACON_TOKEN and f'"token": "{CF_BEACON_TOKEN}"' not in text:
                 issue(f"beacon-token {rel}")
-            if GA4_LOADER not in text or 'src="/assets/consent.js"' not in text:
+            snippet = analytics_html()
+            if snippet not in text:
+                issue(f"analytics-snippet {rel}")
+            if consent_banner() not in text:
+                issue(f"no-consent-banner {rel}")
+            if "data-ga4-loader" in text or "ga-disable-" in text:
+                issue(f"ga4-gated-loader {rel}")
+            if "stays off unless you accept" in text.lower() or "stays off until you choose" in text.lower():
+                issue(f"old-ga-gate-copy {rel}")
+            if "is not loaded unless" in text.lower():
+                issue(f"old-ga-gate-copy {rel}")
+            head, _, _rest = text.partition("</head>")
+            denied_at = head.find("wdtConsent === 'denied'")
+            config_at = head.find("gtag('config'")
+            if denied_at < 0 or config_at < 0 or denied_at > config_at:
+                issue(f"reject-not-before-config {rel}")
+            if f"{GA4_LOADER}?id={GA4_ID}" not in head:
                 issue(f"no-ga4-loader {rel}")
-            if "analytics_storage" not in text or "'denied'" not in text:
-                issue(f"no-consent-default {rel}")
+            if rel == "privacy/index.html":
+                if "loads on every visit" not in text or "cookieless pings" not in text:
+                    issue("privacy-consent-mode")
+                if "opt-out add-on" not in text:
+                    issue("privacy-opt-out")
             if "Cookie settings" not in text:
                 issue(f"no-cookie-settings {rel}")
         found = money(html.unescape(re.sub(r"<[^>]+>", " ", text)))
