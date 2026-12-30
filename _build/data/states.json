@@ -2451,9 +2451,9 @@
     "teen_url": "https://www.michigan.gov/sos/license-id/new-drivers-under-18",
     "out_of_state_permit": null,
     "out_of_state_permit_url": null,
-    "curfew": "Shall not operate a motor vehicle between 10 p.m. and 5 a.m. except when:",
+    "curfew": "A Level 2 driver shall not operate a motor vehicle between 10 p.m. and 5 a.m. except when driving to or from work, driving to or from an authorized activity, or accompanied by a parent, legal guardian, or a licensed driver 21 or older designated by the parent or guardian.",
     "curfew_url": "https://www.michigan.gov/sos/faqs/license-and-id/drivers-under-18",
-    "passengers": "Shall not operate a motor vehicle at any time with more than 1 passenger in the vehicle who is younger than 21 years of age except:",
+    "passengers": "A Level 2 driver shall not operate a motor vehicle with more than 1 passenger younger than 21, except when the extra passengers are immediate family, when driving to or from work or an authorized activity, or when accompanied by a parent, legal guardian, or designated licensed driver 21 or older.",
     "passengers_url": "https://www.michigan.gov/sos/faqs/license-and-id/drivers-under-18",
     "fees": [
       {

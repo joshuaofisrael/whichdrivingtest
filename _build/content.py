@@ -156,6 +156,137 @@ def shown(text):
     return esc(text)
 
 
+# Rechecked 30 Dec 2026 on the official pages named in each cell.
+# Other state hubs still use the 16 Nov 2026 quotes already stored in states.json.
+PRIORITY_HUBS = {
+    "alabama": {
+        "title": "Alabama driving test and license age rules",
+        "description": "Alabama: learner permit at 15, Stage II at 16, Stage III at 17, plus night and passenger limits from ALEA.",
+        "h1": "Alabama driving test and license age rules",
+        "checked": "30 Dec 2026",
+        "rows": [
+            ("Learner permit", "Must be age 15 or older.", "https://www.alea.gov/dps/driver-license/license-and-id-cards/graduated-driver-license"),
+            ("Intermediate license", "Stage II restricted license: must be age 16 or older. Those who are under age 18 must have a Stage I license for at least 6 months before applying for a Stage II license.", "https://www.alea.gov/dps/driver-license/license-and-id-cards/graduated-driver-license"),
+            ("Night limit", "A Stage II driver must not drive from midnight to 6 a.m. unless accompanied by a parent or legal guardian, accompanied by a licensed driver age 21 or older with a parent or legal guardian's consent, going to or from a school or religious event, going to or from work, or driving for a medical, fire, or law-enforcement emergency.", "https://www.alea.gov/dps/driver-license/license-and-id-cards/graduated-driver-license"),
+            ("Passenger limit", "A Stage II driver must not have more than one passenger other than parents, legal guardians, or family members.", "https://www.alea.gov/dps/driver-license/license-and-id-cards/graduated-driver-license"),
+            ("Full license", "Stage III: must be age 17 or older. Those who are age 17 must have a Stage II license for at least six months. Individuals who are age 18 and older may apply immediately for a Stage III license; a passing road skills exam is required.", "https://www.alea.gov/dps/driver-license/license-and-id-cards/graduated-driver-license"),
+        ],
+    },
+    "tennessee": {
+        "title": "Tennessee driving test and teen restrictions",
+        "description": "Tennessee learner permit at 15, intermediate restricted at 16, and night and passenger limits from the official GDL pages.",
+        "h1": "Tennessee driving test and teen restrictions",
+        "checked": "30 Dec 2026",
+        "rows": [
+            ("Learner permit", "You must be 15 years old and pass the standard written exams and vision screening. A learner-permit holder may drive only with a licensed driver 21 or older in the front seat, and may not drive between 10 p.m. and 6 a.m.", "https://www.tn.gov/safety/driver-services/classd/teengdl.html"),
+            ("Intermediate license", "To earn the GDL Level 2 Intermediate Restricted License, drivers must be 16 years old and pass the road skills test, after holding the learner permit for 180 days.", "https://www.tn.gov/safety/driver-services/helpful-information/dlinfo.html"),
+            ("Night limit", "An intermediate restricted license holder may not drive between 11 p.m. and 6 a.m.", "https://www.tn.gov/safety/driver-services/helpful-information/dlinfo.html"),
+            ("Passenger limit", "An intermediate restricted license holder may have only one passenger.", "https://www.tn.gov/safety/driver-services/helpful-information/dlinfo.html"),
+            ("Full license", "The Level 3 Intermediate Unrestricted License is available at 17 after one year on the intermediate restricted license. A regular Class D license is available at 18, or at high school graduation or a GED, whichever is sooner.", "https://www.tn.gov/safety/driver-services/classd/teengdl.html"),
+        ],
+    },
+    "indiana": {
+        "title": "Indiana driving test and permit age rules",
+        "description": "Indiana learner permit at 15 with driver education, probationary license at 16, and night and passenger limits from the BMV.",
+        "h1": "Indiana driving test and permit age rules",
+        "checked": "30 Dec 2026",
+        "rows": [
+            ("Learner permit", "You may obtain a learner's permit at 15 if you are enrolled in an approved behind-the-wheel training course. You may obtain a learner's permit without driver education at 16.", "https://www.in.gov/bmv/licenses-permits-ids/learners-permits-and-drivers-licenses-overview/learners-permit/"),
+            ("Intermediate license", "A probationary license requires a learner's permit held for 180 days, and either age 16 with completed driver education or age 16 years and 270 days without driver education.", "https://www.in.gov/bmv/licenses-permits-ids/learners-permits-and-drivers-licenses-overview/drivers-license/probationary-drivers-license"),
+            ("Night limit", "For 180 days after the probationary license, driving is not allowed between 10 p.m. and 5 a.m. After that, and until age 18, later night limits apply, with exceptions for work, school, religious events, or a qualifying adult.", "https://www.in.gov/bmv/licenses-permits-ids/learners-permits-and-drivers-licenses-overview/drivers-license/probationary-drivers-license"),
+            ("Passenger limit", "For 180 days after the probationary license, the driver may not carry passengers unless a licensed instructor, a licensed driver at least 25, or a spouse at least 21 is in the front seat. The driver's child, stepchild, sibling, step or half sibling, or spouse may ride without that extra adult.", "https://www.in.gov/bmv/licenses-permits-ids/learners-permits-and-drivers-licenses-overview/drivers-license/probationary-drivers-license"),
+            ("Full license", "A probationary driver's license is issued to applicants younger than 21. It expires 30 days after the 21st birthday.", "https://www.in.gov/bmv/licenses-permits-ids/learners-permits-and-drivers-licenses-overview/drivers-license/probationary-drivers-license"),
+        ],
+    },
+    "nebraska": {
+        "title": "Nebraska driving test and POP license rules",
+        "description": "Nebraska learner permit at 15, provisional operator permit at 16, Class O at 17, and POP night and passenger limits.",
+        "h1": "Nebraska driving test and POP license rules",
+        "checked": "30 Dec 2026",
+        "rows": [
+            ("Learner permit", "The Learner's Permit cannot be issued until the day of the 15th birthday or after. The holder must be accompanied by a licensed driver at least 21 occupying the seat beside the driver.", "https://dmv.nebraska.gov/dl/learners-permit"),
+            ("Intermediate license", "The Provisional Operator's Permit will not be issued until on or after the 16th birthday. The applicant must have held a learner, school learner, or school permit for at least six months.", "https://dmv.nebraska.gov/dl/pop"),
+            ("Night limit", "A POP allows unsupervised driving from 6 a.m. to midnight. Unsupervised driving from midnight to 6 a.m. is limited to travel between home and work or a school activity.", "https://dmv.nebraska.gov/dl/pop"),
+            ("Passenger limit", "During the first six months of the POP, the holder may have no more than one passenger who is not an immediate family member and who is under 19.", "https://dmv.nebraska.gov/dl/pop"),
+            ("Full license", "Minimum age for a Class O license is 17. A driver under 18 who has held a POP for at least 12 months, and who has not accumulated three or more points in that period, is eligible for an operator's license.", "https://dmv.nebraska.gov/dl/driver-license"),
+        ],
+    },
+    "michigan": {
+        "title": "Michigan driving age and teen license rules",
+        "description": "Michigan driver education at 14 years 8 months, Level 1 at 14 years 9 months, Level 2 at 16, and Level 2 night and passenger limits.",
+        "h1": "Michigan driving age and teen license rules",
+        "checked": "30 Dec 2026",
+        "rows": [
+            ("Driver education", "Teens must be at least 14 years and 8 months to enroll in driver education Segment 1.", "https://www.michigan.gov/sos/license-id/new-drivers-under-18"),
+            ("Learner permit", "Teens must be at least age 14 years and 9 months to obtain a Level 1 License.", "https://www.michigan.gov/sos/license-id/new-drivers-under-18"),
+            ("Intermediate license", "Level 2 is an intermediate license for teen drivers at least 16 years old. It limits passengers and unsupervised nighttime driving.", "https://www.michigan.gov/sos/faqs/license-and-id/drivers-under-18"),
+            ("Night limit", "A Level 2 driver shall not operate a motor vehicle between 10 p.m. and 5 a.m. except when driving to or from work, driving to or from an authorized activity, or accompanied by a parent, legal guardian, or a licensed driver 21 or older designated by the parent or guardian.", "https://www.michigan.gov/sos/faqs/license-and-id/drivers-under-18"),
+            ("Passenger limit", "A Level 2 driver shall not operate a motor vehicle with more than 1 passenger younger than 21, except when the extra passengers are immediate family, when driving to or from work or an authorized activity, or when accompanied by a parent, legal guardian, or designated licensed driver 21 or older.", "https://www.michigan.gov/sos/faqs/license-and-id/drivers-under-18"),
+            ("Full license", "Level 3 is a full-privilege license for teen drivers at least 17, after the earlier GDL steps. GDL ends for all teens at 18.", "https://www.michigan.gov/sos/faqs/license-and-id/drivers-under-18"),
+        ],
+    },
+}
+
+
+def cited_cell(text, url):
+    if not text:
+        return esc(missing())
+    link = f" {ext(url, 'Source')}" if url else ""
+    return shown(text) + link
+
+
+def hub_title_desc(st):
+    name = st["name"]
+    special = PRIORITY_HUBS.get(st["slug"])
+    if special:
+        return special["title"], special["description"], special["h1"]
+    title = f"{name} driving age, permit, and license rules"
+    if len(title) >= 60:
+        title = f"{name}: driving age and license rules"
+    description = (
+        f"{name} learner permit age, first license age, and teen night and passenger limits "
+        "from the official licensing page."
+    )
+    if len(description) > 155:
+        description = f"{name} permit age, license age, and teen driving limits from the official page."
+    return title, description, f"{name} driving test requirements and DMV guide"
+
+
+def age_glance_block(st, topics):
+    special = PRIORITY_HUBS.get(st["slug"])
+    rows = []
+    if special:
+        for label, text, url in special["rows"]:
+            rows.append((label, cited_cell(text, url)))
+    else:
+        rows.append(("Learner permit", cited_cell(st.get("permit_age"), st.get("permit_age_url"))))
+        rows.append(("Intermediate or first license", cited_cell(st.get("license_age"), st.get("license_age_url"))))
+        rows.append(("Night limit", cited_cell(st.get("curfew"), st.get("curfew_url") or st.get("teen_url"))))
+        rows.append(("Passenger limit", cited_cell(st.get("passengers"), st.get("passengers_url") or st.get("teen_url"))))
+        rows.append(("Full license", cited_cell(st.get("full_license_age"), st.get("full_license_age_url"))))
+    bits = [
+        "<h2>Age and restrictions at a glance</h2>",
+        facts_table(rows),
+        "<p>Each figure is quoted from the official page linked in that row. "
+        "A missing figure was not clearly published on the pages checked. "
+        f'The same ages and teen limits for every covered state are on the '
+        f'<a href="/guides/learner-permit-ages/">license ages and teen limits table</a>.</p>',
+    ]
+    if special:
+        bits.append(
+            "<p>The age and restriction rows above were rechecked on 30 Dec 2026. "
+            "Other lines on this page still reflect the earlier check named in the sources list.</p>"
+        )
+    test_links = []
+    if topics.get("written-test"):
+        test_links.append(f'<a href="/{st["slug"]}/written-test/">{esc(st["name"])} written test</a>')
+    if topics.get("road-test"):
+        test_links.append(f'<a href="/{st["slug"]}/road-test/">{esc(st["name"])} road test</a>')
+    if test_links:
+        bits.append("<p>Next: " + " and ".join(test_links) + ".</p>")
+    return "".join(bits)
+
+
 def sentence(text, url=None, label="Source"):
     if not text:
         return ""
@@ -253,7 +384,7 @@ def related_for(st, topics, published, skip=None):
     if skip == "real-id":
         links.append(("/guides/real-id/", "Federal REAL ID rule"))
     if skip in (None, "permit"):
-        links.append(("/guides/learner-permit-ages/", "Permit ages by state"))
+        links.append(("/guides/learner-permit-ages/", "License ages and teen limits by state"))
     if skip in (None, "permit", "teen", "written-test"):
         links.append(("/guides/permit-holding-period/", "Permit holding periods by state"))
     if skip in (None, "written-test", "permit"):
@@ -444,9 +575,7 @@ def state_page(st, topics, published):
     place = in_place(name)
     agency = agency_of(st)
     path = f"{st['slug']}/"
-    h1 = f"{name} driving test requirements and DMV guide"
-    title = which_title(name, "driving test to take")
-    description = f"{name}: which permit, written test, road test, and REAL ID rules the official page states."
+    title, description, h1 = hub_title_desc(st)
     crumbs = [("Home", "/"), (name, "/" + path)]
     quick = []
     if st.get("permit_age"):
@@ -509,6 +638,7 @@ def state_page(st, topics, published):
             "Other lines on this page still reflect the 16 Nov 2026 check.</p>"
         )
     inner.extend([
+        age_glance_block(st, topics),
         '<div class="answer"><p><strong>Quick answer</strong></p><ul>' + "".join(quick) + "</ul></div>",
         buttons(st),
         "<h2>At a glance</h2>",
@@ -538,7 +668,12 @@ def state_page(st, topics, published):
         inner.append("<h2>Guides for this state</h2><ul>" + "".join(topic_bits) + "</ul>")
     faqs = state_faqs(st)
     body = frame(h1, crumbs, "".join(inner), faqs, sources_for(st), related_for(st, topics, published))
-    return finish(path, title, description, None, body, h1, crumbs, faqs, name)
+    item = finish(path, title, description, None, body, h1, crumbs, faqs, name)
+    item["lastmod"] = "2026-12-30"
+    for schema in item["schemas"]:
+        if schema.get("@type") == "Article":
+            schema["dateModified"] = "2026-12-30"
+    return item
 
 
 ALEA_GDL = "https://www.alea.gov/dps/driver-license/license-and-id-cards/graduated-driver-license"
@@ -567,7 +702,7 @@ def alabama_permit_parts(st):
         next_reads_block(
             [
                 ("/alabama/teen/", "Alabama teen licensing", None),
-                ("/guides/learner-permit-ages/", "Permit ages by state", None),
+                ("/guides/learner-permit-ages/", "License ages and teen limits by state", None),
                 ("/guides/permit-holding-period/", "Permit holding periods by state", None),
                 ("/alabama/written-test/", "Alabama written test", None),
             ],
@@ -1055,7 +1190,7 @@ def transfer_page(st, topics, published):
         mid_links.append((f"/{st['slug']}/road-test/", f"{name} road test", None))
     if topics.get("teen"):
         mid_links.append((f"/{st['slug']}/teen/", f"{name} teen licensing", None))
-    mid_links.append(("/guides/learner-permit-ages/", "Permit ages by state", None))
+    mid_links.append(("/guides/learner-permit-ages/", "License ages and teen limits by state", None))
     mid_links.append(("/guides/permit-holding-period/", "Permit holding periods by state", None))
     inner.append(next_reads_block(mid_links[:4], "Related pages while you plan the move"))
     inner.append(compare_box(st, published, "transfer"))
@@ -1257,7 +1392,7 @@ def home_page(states):
 <ul class="cols">
 <li><a href="/guides/how-to-use/">How to use these guides</a></li>
 <li><a href="/guides/real-id/">REAL ID, the federal rule</a></li>
-<li><a href="/guides/learner-permit-ages/">Learner permit ages by state</a></li>
+<li><a href="/guides/learner-permit-ages/">License ages and teen limits by state</a></li>
 <li><a href="/guides/permit-holding-period/">Learner permit holding periods by state</a></li>
 <li><a href="/guides/permit-test-questions-by-state/">Permit test questions and passing scores by state</a></li>
 <li><a href="/guides/teen-licensing/">Teen licensing by state</a></li>
@@ -1330,7 +1465,7 @@ def states_index(states):
             + " No ages or fees are shown for them.",
         ),
     ]
-    body = frame(h1, crumbs, inner_core, faqs, [], [("/guides/how-to-use/", "How to use these guides"), ("/guides/learner-permit-ages/", "Permit ages by state"), ("/", "Home")])
+    body = frame(h1, crumbs, inner_core, faqs, [], [("/guides/how-to-use/", "How to use these guides"), ("/guides/learner-permit-ages/", "License ages and teen limits by state"), ("/", "Home")])
     return finish(path, title, description, "states", body, h1, crumbs, faqs, "US state driving tests")
 
 
@@ -1373,7 +1508,7 @@ def guide_how(states):
     links = [
         ("/states/", "All states"),
         ("/guides/real-id/", "Federal REAL ID rule"),
-        ("/guides/learner-permit-ages/", "Permit ages by state"),
+        ("/guides/learner-permit-ages/", "License ages and teen limits by state"),
         ("/methodology/", "Sources and methods"),
         ("/disclaimer/", "Disclaimer"),
     ]
@@ -1430,24 +1565,48 @@ def guide_realid():
 
 
 def guide_ages(states):
-    h1 = "Learner permit age by state"
-    title = "Which learner permit age applies"
-    description = "Which learner permit age applies in each state, taken only from that state's official page."
+    h1 = "Driver license ages and teen limits by state"
+    title = "Driver license ages and teen limits by state"
+    description = "Permit, intermediate, and full license ages plus teen passenger and night limits, from each state's official page."
     path = "guides/learner-permit-ages/"
-    crumbs = [("Home", "/"), ("Guides", "/guides/"), ("Permit ages", "/" + path)]
+    crumbs = [("Home", "/"), ("Guides", "/guides/"), ("License ages", "/" + path)]
     rows = []
     for st in sorted(states, key=lambda s: s["name"]):
-        permit = esc(st["permit_age"]) if st.get("permit_age") else esc(missing())
-        first = esc(st["license_age"]) if st.get("license_age") else esc(missing())
-        href = f"/{st['slug']}/permit/" if st.get("_topics", {}).get("permit") else f"/{st['slug']}/"
-        rows.append(f"<tr><td>{internal(href, st['name'])}</td><td>{permit}</td><td>{first}</td></tr>")
+        href = f"/{st['slug']}/"
+        special = PRIORITY_HUBS.get(st["slug"])
+        if special:
+            by_label = {label: (text, url) for label, text, url in special["rows"]}
+            permit = cited_cell(*(by_label.get("Learner permit") or (st.get("permit_age"), st.get("permit_age_url"))))
+            first = cited_cell(*(by_label.get("Intermediate license") or (st.get("license_age"), st.get("license_age_url"))))
+            full = cited_cell(*(by_label.get("Full license") or (st.get("full_license_age"), st.get("full_license_age_url"))))
+            night = cited_cell(*(by_label.get("Night limit") or (st.get("curfew"), st.get("curfew_url"))))
+            passengers = cited_cell(*(by_label.get("Passenger limit") or (st.get("passengers"), st.get("passengers_url"))))
+        else:
+            permit = cited_cell(st.get("permit_age"), st.get("permit_age_url"))
+            first = cited_cell(st.get("license_age"), st.get("license_age_url"))
+            full = cited_cell(st.get("full_license_age"), st.get("full_license_age_url"))
+            night = cited_cell(st.get("curfew"), st.get("curfew_url") or st.get("teen_url"))
+            passengers = cited_cell(st.get("passengers"), st.get("passengers_url") or st.get("teen_url"))
+        source_url = st.get("permit_age_url") or st.get("license_age_url") or st.get("teen_url")
+        source = ext(source_url, "Official page") if source_url else esc(missing())
+        rows.append(
+            f"<tr><td>{internal(href, st['name'])}</td><td>{permit}</td><td>{first}</td>"
+            f"<td>{full}</td><td>{night}</td><td>{passengers}</td><td>{source}</td></tr>"
+        )
     inner = (
         missing_html(states)
-        + "<p>This table lists a minimum age only when that state's licensing agency publishes it. "
-        "A cell that says the age was not clearly published is not a guess and it is not zero.</p>"
-        + '<div class="tablewrap"><table class="list"><thead><tr><th>State</th><th>Learner permit</th><th>First license</th></tr></thead>'
+        + "<p>This table lists a permit age, a first or intermediate license age, a full-license age, "
+        "and teen night and passenger limits only when that state's licensing agency publishes the figure. "
+        "A cell that says the point was not clearly published is not a guess and it is not zero. "
+        "Massachusetts, Illinois, Colorado, and New York are left out because those official sites could not be quoted.</p>"
+        + '<div class="tablewrap"><table class="list"><thead><tr>'
+        "<th>State</th><th>Learner permit</th><th>Intermediate or first license</th>"
+        "<th>Full license</th><th>Night limit</th><th>Passengers</th><th>Official source</th>"
+        "</tr></thead>"
         f"<tbody>{''.join(rows)}</tbody></table></div>"
-        f"<p>Checked 16 Nov 2026, except Alabama's learner permit age, which was rechecked on 20 Nov 2026. Open the state guide for the official link.</p>"
+        "<p>Most rows follow the 16 Nov 2026 check. Alabama, Tennessee, Indiana, Nebraska, and Michigan "
+        "were rechecked on 30 Dec 2026. Practice hours stay on the "
+        '<a href="/guides/teen-licensing/">teen licensing table</a>.</p>'
     )
     faqs = [
         (
@@ -1464,7 +1623,7 @@ def guide_ages(states):
         crumbs,
         inner,
         faqs,
-        collect_sources(states, ["permit_age_url", "license_age_url"]),
+        collect_sources(states, ["permit_age_url", "license_age_url", "full_license_age_url", "curfew_url", "passengers_url", "teen_url"]),
         [
             ("/guides/permit-holding-period/", "Permit holding periods by state"),
             ("/guides/permit-test-questions-by-state/", "Permit test questions by state"),
@@ -1473,7 +1632,13 @@ def guide_ages(states):
             ("/", "Home"),
         ],
     )
-    return finish(path, title, description, None, body, h1, crumbs, faqs, "Learner permit ages")
+    item = finish(path, title, description, None, body, h1, crumbs, faqs, "License ages and teen limits")
+    item["lastmod"] = "2026-12-30"
+    for schema in item["schemas"]:
+        if schema.get("@type") == "Article":
+            schema["dateModified"] = "2026-12-30"
+            schema["datePublished"] = "2026-11-20"
+    return item
 
 
 def guide_teen(states):
@@ -1516,7 +1681,7 @@ def guide_teen(states):
         faqs,
         collect_sources(states, ["supervised_url", "curfew_url", "passengers_url", "teen_url"]),
         [
-            ("/guides/learner-permit-ages/", "Permit ages by state"),
+            ("/guides/learner-permit-ages/", "License ages and teen limits by state"),
             ("/guides/permit-holding-period/", "Permit holding periods by state"),
             ("/guides/permit-test-questions-by-state/", "Permit test questions by state"),
             ("/states/", "All states"),
@@ -1577,7 +1742,7 @@ def guide_holding(states):
         faqs,
         collect_sources(states, ["holding_url", "permit_age_url"]),
         [
-            ("/guides/learner-permit-ages/", "Permit ages by state"),
+            ("/guides/learner-permit-ages/", "License ages and teen limits by state"),
             ("/guides/permit-test-questions-by-state/", "Permit test questions by state"),
             ("/guides/teen-licensing/", "Teen licensing by state"),
             ("/states/", "All states"),
@@ -1650,7 +1815,7 @@ def guide_questions(states):
     photo = permit_questions_photo()
     mid = next_reads_block(
         [
-            ("/guides/learner-permit-ages/", "Permit ages by state", photo or None),
+            ("/guides/learner-permit-ages/", "License ages and teen limits by state", photo or None),
             ("/guides/permit-holding-period/", "Permit holding periods by state", photo or None),
             ("/guides/teen-licensing/", "Teen licensing by state", photo or None),
             ("/states/", "Browse every state hub", photo or None),
@@ -1717,7 +1882,7 @@ def guide_questions(states):
         faqs,
         sources,
         [
-            ("/guides/learner-permit-ages/", "Permit ages by state"),
+            ("/guides/learner-permit-ages/", "License ages and teen limits by state"),
             ("/guides/permit-holding-period/", "Permit holding periods by state"),
             ("/guides/teen-licensing/", "Teen licensing by state"),
             ("/states/", "All states"),
@@ -1841,7 +2006,7 @@ def guide_fails(states):
             ("/rhode-island/road-test/", "Rhode Island road test", None),
             ("/new-mexico/road-test/", "New Mexico road test", None),
             ("/guides/teen-licensing/", "Teen licensing by state", None),
-            ("/guides/learner-permit-ages/", "Permit ages by state", None),
+            ("/guides/learner-permit-ages/", "License ages and teen limits by state", None),
         ],
         "Keep reading",
     )
@@ -1887,7 +2052,7 @@ def guide_fails(states):
         },
     ]
     body = frame(h1, crumbs, inner, faqs, sources, [
-        ("/guides/learner-permit-ages/", "Permit ages by state"),
+        ("/guides/learner-permit-ages/", "License ages and teen limits by state"),
         ("/guides/permit-holding-period/", "Permit holding periods by state"),
         ("/guides/teen-licensing/", "Teen licensing by state"),
         ("/states/", "All states"),
@@ -1969,7 +2134,7 @@ def guide_deadlines(states):
     thumb = photo or None
     reads = [
         ("/guides/permit-holding-period/", "Permit holding periods by state", thumb),
-        ("/guides/learner-permit-ages/", "Permit ages by state", thumb),
+        ("/guides/learner-permit-ages/", "License ages and teen limits by state", thumb),
         ("/guides/teen-licensing/", "Teen licensing by state", thumb),
         ("/guides/real-id/", "REAL ID, the federal rule", thumb),
     ]
@@ -2060,7 +2225,7 @@ def guides_index(states):
 <ul class="cols">
 <li><a href="/guides/how-to-use/">How to use these guides</a></li>
 <li><a href="/guides/real-id/">REAL ID, the federal rule</a></li>
-<li><a href="/guides/learner-permit-ages/">Learner permit ages by state</a></li>
+<li><a href="/guides/learner-permit-ages/">License ages and teen limits by state</a></li>
 <li><a href="/guides/permit-holding-period/">Learner permit holding periods by state</a></li>
 <li><a href="/guides/permit-test-questions-by-state/">Permit test questions and passing scores by state</a></li>
 <li><a href="/guides/teen-licensing/">Teen licensing by state</a></li>
