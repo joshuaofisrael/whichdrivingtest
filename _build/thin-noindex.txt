@@ -23,7 +23,6 @@ kentucky/real-id
 kentucky/written-test
 louisiana/fees
 louisiana/real-id
-louisiana/road-test
 louisiana/written-test
 minnesota/fees
 mississippi/real-id
