@@ -32,7 +32,7 @@ def _thin_rel(rel):
 
 
 ROOT = os.environ.get("WDT_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEGAL = {"terms", "privacy", "disclaimer", "copyright", "ad-disclosure"}
+LEGAL = {"terms", "privacy", "disclaimer", "copyright", "ad-disclosure", "about"}
 LEGAL_HOSTS = {"adssettings.google.com", "policies.google.com", "google.com", "www.google.com", "aboutads.info", "www.aboutads.info"}
 ANALYTICS_HOSTS = {
     "static.cloudflareinsights.com",

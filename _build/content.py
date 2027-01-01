@@ -1117,6 +1117,14 @@ def teen_page(st, topics, published):
             "<p>These Stage I and Stage II lines were rechecked on 20 Nov 2026 against the ALEA graduated license page. "
             "Stage II also says the driver must not use any handheld communication device while driving.</p>"
         )
+    if st["slug"] == "florida":
+        inner.append(
+            "<p>Night limits for ages 16 and 17 were rechecked on 1 Jan 2027 against the Official Florida Driver License "
+            "Handbook (rev. 08/2023) and Florida Statutes s. 322.16. The older one-line curfew quotes that said driving "
+            "was “only allowed” in a single window omitted the age split and the work and adult-accompaniment exceptions. "
+            "The FLHSMV teen web page returned a scheduled-maintenance outage page during that check, so the handbook "
+            "and statute are the cited sources for the night rules below. This is a short paraphrase, not a handbook extract.</p>"
+        )
     if st["slug"] == "alaska":
         inner.append(
             "<p>These lines were opened again on 21 Nov 2026. The instruction permit still starts at 14, "
@@ -1181,7 +1189,11 @@ def teen_page(st, topics, published):
         ),
     ]
     checked = None
-    if path in LASTMOD_OVERRIDES and (st["slug"] == "alabama" or LASTMOD_OVERRIDES[path] == "2026-11-21"):
+    if path in LASTMOD_OVERRIDES and (
+        st["slug"] in ("alabama", "florida", "michigan", "connecticut", "alaska")
+        or LASTMOD_OVERRIDES[path] == "2026-11-21"
+        or LASTMOD_OVERRIDES[path] == "2027-01-01"
+    ):
         checked = label_for_iso(LASTMOD_OVERRIDES[path])
     related = related_for(st, topics, published, "teen")
     if st["slug"] == "alaska":
@@ -2142,7 +2154,7 @@ def static_pages(published_states):
             "What Which Driving Test is, which states it covers, and how to send a correction.",
             """
 <h2>What this site is</h2>
-<p>Which Driving Test is an independent guide to state driving tests and license rules. It explains the learner permit, the written test, the road test, REAL ID documents, published fees, moving a license from another state, and teen graduated licensing. A state guide is published only when that state's own licensing page can be quoted. It is not affiliated with any DMV.</p>
+<p>Which Driving Test is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company. It is an independent guide to state driving tests and license rules. It explains the learner permit, the written test, the road test, REAL ID documents, published fees, moving a license from another state, and teen graduated licensing. A state guide is published only when that state's own licensing page can be quoted. It is not affiliated with any DMV.</p>
 """
             + note
             + """
@@ -2152,7 +2164,7 @@ def static_pages(published_states):
 <p>Each state page is drawn from that state's own licensing agency and cites the page. See <a href="/methodology/">sources and methods</a>.</p>
 <p>See a wrong figure? <a href="/contact/">Tell us</a> and include the official link.</p>
 """,
-            legal=False,
+            legal=True,
         )
     )
     pages.append(
@@ -2189,10 +2201,8 @@ def static_pages(published_states):
 <h2>Graphics</h2>
 <p><a href="/image-policy/"><img src="/logo.png" width="128" height="128" alt="Which Driving Test logo"></a></p>
 <p>The logo and the social image are original graphics drawn for this site. They are not a state seal, a DMV badge, or a photo of a person. The logo above links to this image policy. Every photo on the site links here too.</p>
-<h2>Photos</h2>
-<p>Photographs on the guides are AI-generated, captioned as such, and linked to this page. This version uses no agency logos.</p>
-<h2>AI generated images</h2>
-<p>This version has no AI generated images. If one is added later, the page will label it in plain text as an AI generated image, and it will not be presented as a photo of a real person or a real office.</p>
+<h2>Photos and AI illustrations</h2>
+<p>Guide photographs on this site are AI-generated illustrations. Each one is captioned in context as an AI-generated image and linked to this page. They are atmosphere only. They are not photos of a real person, a real DMV office, or a real road test. This version uses no agency logos and no handbook scans.</p>
 """,
             legal=False,
         )
@@ -2260,20 +2270,19 @@ def static_pages(published_states):
 <h2>Analytics</h2>
 <p>Published pages load two measurement tools. Neither one is a state DMV.</p>
 <p><strong>Cloudflare Web Analytics</strong> is Cloudflare's cookieless beacon. The page loads <code>https://static.cloudflareinsights.com/beacon.min.js</code> with a public site token. It does not use cookies and does not track you across sites. It records aggregate details such as the page, referrer, browser, and country.</p>
-<p><strong>Google Analytics 4</strong> (GA4) is Google's measurement product. It stays off until you choose Accept on the consent banner. Before that choice, the page sets Google Consent Mode v2 defaults to denied for ad storage, ad user data, ad personalization, and analytics storage. After you accept, the site loads the GA4 loader at <code>https://www.googletagmanager.com/gtag/js</code> and Google may set cookies. Reject keeps analytics storage denied. Cookie settings in the footer reopens the choice. The measurement id is a G- id the site owner adds in the build config. Until that id is filled in, accepting does not send a hit.</p>
+<p><strong>Google Analytics 4</strong> (GA4) is Google's measurement product. It stays off until you choose Accept on the consent banner. Before that choice, the page sets Google Consent Mode v2 defaults to denied for ad storage, ad user data, ad personalization, and analytics storage, and the gtag.js loader is not fetched. After you accept, the site loads the GA4 loader at <code>https://www.googletagmanager.com/gtag/js</code> and Google may set cookies. Reject keeps analytics storage denied. A Global Privacy Control (GPC) signal, including a <code>Sec-GPC: 1</code> request header or <code>navigator.globalPrivacyControl</code>, is treated the same as Reject. Cookie settings in the footer reopens the choice. When GA4 runs, the page_location sent to Google is stripped to the path only (no query string). The measurement id is a G- id in the build config.</p>
 <h2>Email</h2>
-<p>If you email the address on the <a href="/contact/">contact page</a>, we use your message and your address to reply. We do not sell that information. We keep it only as long as needed to handle the message.</p>
+<p>If you email the address on the <a href="/contact/">contact page</a>, we use your message and your address to reply. We do not sell that information. We keep it only as long as needed to handle the message. There is no on-site account signup, newsletter form, or other field that asks a visitor for a name, email, birth date, or other personal identifier.</p>
 <h2>Advertising</h2>
-<p>Which Driving Test uses a Google AdSense account meta tag and the AdSense loader script so the publisher account can be verified. The site does not place ad units on pages today, so you should not see display ads while you read. If ads are approved and shown later, third party vendors including Google may use cookies to serve ads based on prior visits. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info/choices</a>. Where the law requires it, we will ask for consent before advertising cookies are set. See the <a href="/ad-disclosure/">advertising disclosure</a>.</p>
-<h2>Google advertising cookies and your choices</h2><p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" rel="nofollow noopener">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="nofollow noopener">aboutads.info/choices</a>. For more information, see <a href="https://policies.google.com/technologies/partner-sites" rel="nofollow noopener">how Google uses information from sites or apps that use its services</a>.</p>
+<p>AdSense verification tags and the AdSense loader are detached from published pages and <code>ads.txt</code> is empty until the publisher account is approved. The site does not place ad units on pages today, so you should not see display ads while you read. If ads are approved and shown later, they will load only after consent where required, and third-party vendors including Google may use cookies for advertising. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google Ads Settings</a> and <a href="https://www.aboutads.info/choices/" rel="nofollow noopener" target="_blank">aboutads.info/choices</a>. Serving personalized AdSense ads in the EEA/UK/CH requires a Google-certified CMP; none is installed today. See the <a href="/ad-disclosure/">advertising disclosure</a>.</p>
 <h2 id="cookies">Cookies</h2>
-<p>Which Driving Test stores your analytics choice in local storage in this browser so the banner does not ask on every page. That choice is not an account. Cloudflare Web Analytics does not set a cookie. Google Analytics 4 may set cookies only after you accept. The site still works if you reject, or if your browser blocks cookies.</p>
+<p>Which Driving Test stores your analytics choice in local storage in this browser so the banner does not ask on every page. That choice is not an account. Cloudflare Web Analytics does not set a cookie. Google Analytics 4 may set cookies only after you accept. Accept and Reject are equally available on the banner. The site still works if you reject, or if your browser blocks cookies.</p>
 <h2>Hosting</h2>
 <p>The site is hosted on GitHub Pages, which may log IP addresses for security and operations.</p>
 <h2>Your rights</h2>
 <p>You can ask us to access, correct, or delete personal information we hold about you by emailing the contact address. Residents of some states and countries may have additional rights, which we will honor.</p>
-<h2>Children</h2>
-<p>The site is a general audience reference. It is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+<h2>Children and teen readers</h2>
+<p>Some guides summarize teen graduated licensing for drivers about ages 15 to 17. The site is still a general-audience reference for parents, teens, and adult applicants. It is not directed at children under 13, and we do not knowingly collect personal information from children. There is no child-directed game, classroom signup, age gate, or form that asks a minor for personal information. GA4 stays off until an Accept choice (or a restored Accept choice) is present.</p>
 <h2>Changes</h2>
 <p>We will post changes on this page with a new date.</p>
 """,
@@ -2287,8 +2296,8 @@ def static_pages(published_states):
             "Advertising and affiliate disclosure",
             "Advertising disclosure for Which Driving Test. No ads and no DMV filing affiliates today.",
             """
-<p>Which Driving Test is free to read. The pages load the Google AdSense account script for publisher verification. No ad units are placed on the guides today, and the site has no affiliate links. We do not take payment from insurance sellers or from businesses that charge to file a license application.</p>
-<p>If ads are approved and shown later, they will be labeled and kept separate from the guides. An advertiser will not be presented as the state agency, and advertisers will not edit the rules we cite. If affiliate links are added, we will say so, and a commission would not raise the price you pay the agency.</p>
+<p>Which Driving Test is free to read. AdSense verification tags are detached and <code>ads.txt</code> is empty until the publisher account is approved. No ad units are placed on the guides today, and the site has no affiliate links. We do not take payment from insurance sellers or from businesses that charge to file a license application.</p>
+<p>If ads are approved and shown later, they will be labeled, kept separate from the guides, and gated behind consent where required. An advertiser will not be presented as the state agency, and advertisers will not edit the rules we cite. If affiliate links are added, we will say so, and a commission would not raise the price you pay the agency.</p>
 <h2>Editorial independence</h2>
 <p>No state agency and no driving school pays for a mention or for a change to a figure. Questions: use the <a href="/contact/">contact page</a>.</p>
 """,

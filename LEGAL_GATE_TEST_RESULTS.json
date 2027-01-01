@@ -1,0 +1,377 @@
+{
+  "checked_utc": "2027-01-01T02:38:21.191Z",
+  "consent": [
+    {
+      "label": "local-US",
+      "base": "http://127.0.0.1:8765/",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": false,
+      "note": "EEA geo-IP cannot be simulated; locale/timezone only. Cloudflare beacon is cookieless first-party analytics.",
+      "before": {
+        "storage": {
+          "cookies": "",
+          "localStorage": {}
+        },
+        "bannerVisible": true,
+        "acceptVisible": true,
+        "rejectVisible": true
+      },
+      "afterReject": {
+        "storage": {
+          "cookies": "",
+          "localStorage": {
+            "wdt-consent": "denied"
+          }
+        },
+        "bannerVisible": false
+      },
+      "afterWithdraw": {
+        "bannerVisible": true,
+        "storage": {
+          "cookies": "",
+          "localStorage": {
+            "wdt-consent": "denied"
+          }
+        }
+      },
+      "afterAccept": {
+        "storage": {
+          "cookies": "_ga=GA1.1.1471435916.1798771075; _ga_CZDQRN3V8F=GS2.1.s1798771075$o1$g0$t1798771075$j60$l0$h0",
+          "localStorage": {
+            "wdt-consent": "granted"
+          }
+        },
+        "bannerVisible": false
+      },
+      "requests": [
+        {
+          "stage": "afterAccept",
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-CZDQRN3V8F"
+        },
+        {
+          "stage": "afterAccept",
+          "url": "https://www.google-analytics.com/g/collect?[truncated]"
+        }
+      ],
+      "nonessentialBeforeOrReject": []
+    },
+    {
+      "label": "local-EEA-locale",
+      "base": "http://127.0.0.1:8765/",
+      "locale": "de-DE",
+      "timezoneId": "Europe/Berlin",
+      "gpc": false,
+      "note": "EEA geo-IP cannot be simulated; locale/timezone only. Cloudflare beacon is cookieless first-party analytics.",
+      "before": {
+        "storage": {
+          "cookies": "",
+          "localStorage": {}
+        },
+        "bannerVisible": true,
+        "acceptVisible": true,
+        "rejectVisible": true
+      },
+      "afterReject": {
+        "storage": {
+          "cookies": "",
+          "localStorage": {
+            "wdt-consent": "denied"
+          }
+        },
+        "bannerVisible": false
+      },
+      "afterWithdraw": {
+        "bannerVisible": true,
+        "storage": {
+          "cookies": "",
+          "localStorage": {
+            "wdt-consent": "denied"
+          }
+        }
+      },
+      "afterAccept": {
+        "storage": {
+          "cookies": "_ga=GA1.1.1204217619.1798771080; _ga_CZDQRN3V8F=GS2.1.s1798771080$o1$g0$t1798771080$j60$l0$h0",
+          "localStorage": {
+            "wdt-consent": "granted"
+          }
+        },
+        "bannerVisible": false
+      },
+      "requests": [
+        {
+          "stage": "afterAccept",
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-CZDQRN3V8F"
+        },
+        {
+          "stage": "afterAccept",
+          "url": "https://www.google-analytics.com/g/collect?[truncated]"
+        }
+      ],
+      "nonessentialBeforeOrReject": []
+    },
+    {
+      "label": "local-GPC",
+      "base": "http://127.0.0.1:8765/",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": true,
+      "note": "EEA geo-IP cannot be simulated; locale/timezone only. Cloudflare beacon is cookieless first-party analytics.",
+      "before": {
+        "storage": {
+          "cookies": "",
+          "localStorage": {
+            "wdt-consent": "denied"
+          }
+        },
+        "bannerVisible": false,
+        "acceptVisible": false,
+        "rejectVisible": false
+      },
+      "afterReject": {
+        "note": "GPC treated as reject on load",
+        "storage": {
+          "cookies": "",
+          "localStorage": {
+            "wdt-consent": "denied"
+          }
+        },
+        "bannerVisible": false
+      },
+      "afterWithdraw": null,
+      "afterAccept": null,
+      "requests": [],
+      "nonessentialBeforeOrReject": []
+    },
+    {
+      "label": "live-US",
+      "base": "https://whichdrivingtest.com/",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": false,
+      "note": "EEA geo-IP cannot be simulated; locale/timezone only. Cloudflare beacon is cookieless first-party analytics.",
+      "before": {
+        "storage": {
+          "cookies": "_ga_CZDQRN3V8F=GS2.1.s1798771083$o1$g0$t1798771083$j60$l0$h0; _ga=GA1.1.1549569937.1798771084",
+          "localStorage": {}
+        },
+        "bannerVisible": true,
+        "acceptVisible": true,
+        "rejectVisible": true
+      },
+      "afterReject": {
+        "storage": {
+          "cookies": "_ga_CZDQRN3V8F=GS2.1.s1798771083$o1$g0$t1798771083$j60$l0$h0; _ga=GA1.1.1549569937.1798771084",
+          "localStorage": {
+            "wdt-consent": "denied"
+          }
+        },
+        "bannerVisible": false
+      },
+      "afterWithdraw": {
+        "bannerVisible": true,
+        "storage": {
+          "cookies": "_ga_CZDQRN3V8F=GS2.1.s1798771083$o1$g0$t1798771083$j60$l0$h0; _ga=GA1.1.1549569937.1798771084",
+          "localStorage": {
+            "wdt-consent": "denied"
+          }
+        }
+      },
+      "afterAccept": {
+        "storage": {
+          "cookies": "_ga=GA1.1.1549569937.1798771084; _ga_CZDQRN3V8F=GS2.1.s1798771083$o1$g0$t1798771087$j60$l0$h0",
+          "localStorage": {
+            "wdt-consent": "granted"
+          }
+        },
+        "bannerVisible": false
+      },
+      "requests": [
+        {
+          "stage": "before",
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-CZDQRN3V8F"
+        },
+        {
+          "stage": "before",
+          "url": "https://www.google-analytics.com/g/collect?[truncated]"
+        },
+        {
+          "stage": "afterAccept",
+          "url": "https://www.google-analytics.com/g/collect?[truncated]"
+        }
+      ],
+      "nonessentialBeforeOrReject": [
+        {
+          "stage": "before",
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-CZDQRN3V8F"
+        },
+        {
+          "stage": "before",
+          "url": "https://www.google-analytics.com/g/collect?[truncated]"
+        }
+      ]
+    },
+    {
+      "label": "live-EEA-locale",
+      "base": "https://whichdrivingtest.com/",
+      "locale": "de-DE",
+      "timezoneId": "Europe/Berlin",
+      "gpc": false,
+      "note": "EEA geo-IP cannot be simulated; locale/timezone only. Cloudflare beacon is cookieless first-party analytics.",
+      "before": {
+        "storage": {
+          "cookies": "_ga_CZDQRN3V8F=GS2.1.s1798771089$o1$g0$t1798771089$j60$l0$h0; _ga=GA1.1.192538521.1798771089",
+          "localStorage": {}
+        },
+        "bannerVisible": true,
+        "acceptVisible": true,
+        "rejectVisible": true
+      },
+      "afterReject": {
+        "storage": {
+          "cookies": "_ga_CZDQRN3V8F=GS2.1.s1798771089$o1$g0$t1798771089$j60$l0$h0; _ga=GA1.1.192538521.1798771089",
+          "localStorage": {
+            "wdt-consent": "denied"
+          }
+        },
+        "bannerVisible": false
+      },
+      "afterWithdraw": {
+        "bannerVisible": true,
+        "storage": {
+          "cookies": "_ga_CZDQRN3V8F=GS2.1.s1798771089$o1$g0$t1798771089$j60$l0$h0; _ga=GA1.1.192538521.1798771089",
+          "localStorage": {
+            "wdt-consent": "denied"
+          }
+        }
+      },
+      "afterAccept": {
+        "storage": {
+          "cookies": "_ga=GA1.1.192538521.1798771089; _ga_CZDQRN3V8F=GS2.1.s1798771089$o1$g0$t1798771092$j60$l0$h0",
+          "localStorage": {
+            "wdt-consent": "granted"
+          }
+        },
+        "bannerVisible": false
+      },
+      "requests": [
+        {
+          "stage": "before",
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-CZDQRN3V8F"
+        },
+        {
+          "stage": "before",
+          "url": "https://www.google-analytics.com/g/collect?[truncated]"
+        },
+        {
+          "stage": "afterAccept",
+          "url": "https://www.google-analytics.com/g/collect?[truncated]"
+        }
+      ],
+      "nonessentialBeforeOrReject": [
+        {
+          "stage": "before",
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-CZDQRN3V8F"
+        },
+        {
+          "stage": "before",
+          "url": "https://www.google-analytics.com/g/collect?[truncated]"
+        }
+      ]
+    },
+    {
+      "label": "live-GPC",
+      "base": "https://whichdrivingtest.com/",
+      "locale": "en-US",
+      "timezoneId": "America/New_York",
+      "gpc": true,
+      "note": "EEA geo-IP cannot be simulated; locale/timezone only. Cloudflare beacon is cookieless first-party analytics.",
+      "before": {
+        "storage": {
+          "cookies": "_ga_CZDQRN3V8F=GS2.1.s1798771094$o1$g0$t1798771094$j60$l0$h0; _ga=GA1.1.603198704.1798771094",
+          "localStorage": {}
+        },
+        "bannerVisible": true,
+        "acceptVisible": true,
+        "rejectVisible": true
+      },
+      "afterReject": {
+        "note": "GPC treated as reject on load",
+        "storage": {
+          "cookies": "_ga_CZDQRN3V8F=GS2.1.s1798771094$o1$g0$t1798771094$j60$l0$h0; _ga=GA1.1.603198704.1798771094",
+          "localStorage": {}
+        },
+        "bannerVisible": true
+      },
+      "afterWithdraw": null,
+      "afterAccept": null,
+      "requests": [
+        {
+          "stage": "before",
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-CZDQRN3V8F"
+        },
+        {
+          "stage": "before",
+          "url": "https://www.google-analytics.com/g/collect?[truncated]"
+        }
+      ],
+      "nonessentialBeforeOrReject": [
+        {
+          "stage": "before",
+          "url": "https://www.googletagmanager.com/gtag/js?id=G-CZDQRN3V8F"
+        },
+        {
+          "stage": "before",
+          "url": "https://www.google-analytics.com/g/collect?[truncated]"
+        }
+      ]
+    }
+  ],
+  "axe": {
+    "local": [
+      {
+        "url": "http://127.0.0.1:8765/",
+        "violations": [],
+        "passes": 29,
+        "incomplete": 0
+      },
+      {
+        "url": "http://127.0.0.1:8765/florida/teen/",
+        "violations": [],
+        "passes": 28,
+        "incomplete": 0
+      },
+      {
+        "url": "http://127.0.0.1:8765/privacy/",
+        "violations": [],
+        "passes": 26,
+        "incomplete": 0
+      }
+    ],
+    "live": [
+      {
+        "url": "https://whichdrivingtest.com/",
+        "violations": [],
+        "passes": 28,
+        "incomplete": 0
+      },
+      {
+        "url": "https://whichdrivingtest.com/florida/teen/",
+        "violations": [],
+        "passes": 27,
+        "incomplete": 0
+      },
+      {
+        "url": "https://whichdrivingtest.com/privacy/",
+        "violations": [],
+        "passes": 26,
+        "incomplete": 0
+      }
+    ]
+  },
+  "links": {
+    "local": [],
+    "live": []
+  }
+}

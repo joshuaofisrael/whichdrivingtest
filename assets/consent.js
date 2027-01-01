@@ -29,6 +29,15 @@
     if (banner) banner.hidden = true;
   }
 
+  function hasGpc() {
+    try {
+      if (typeof navigator !== "undefined" && navigator.globalPrivacyControl === true) {
+        return true;
+      }
+    } catch (err) {}
+    return false;
+  }
+
   function deny() {
     if (typeof gtag === "function") {
       gtag("consent", "update", {
@@ -37,6 +46,14 @@
         ad_personalization: "denied",
         analytics_storage: "denied"
       });
+    }
+  }
+
+  function pagePath() {
+    try {
+      return window.location.origin + window.location.pathname;
+    } catch (err) {
+      return undefined;
     }
   }
 
@@ -52,21 +69,34 @@
     tag.src = loader + "?id=" + encodeURIComponent(id);
     document.head.appendChild(tag);
     gtag("js", new Date());
-    gtag("config", id);
+    var config = { anonymize_ip: true };
+    var path = pagePath();
+    if (path) {
+      config.page_location = path;
+    }
+    gtag("config", id, config);
+  }
+
+  function applyReject() {
+    write("denied");
+    deny();
+    hide();
+  }
+
+  function applyAccept() {
+    write("granted");
+    loadGA4();
+    hide();
   }
 
   if (accept) {
     accept.addEventListener("click", function () {
-      write("granted");
-      loadGA4();
-      hide();
+      applyAccept();
     });
   }
   if (reject) {
     reject.addEventListener("click", function () {
-      write("denied");
-      deny();
-      hide();
+      applyReject();
     });
   }
   if (settings) {
@@ -77,7 +107,9 @@
   }
 
   var choice = read();
-  if (choice === "granted") {
+  if (hasGpc()) {
+    applyReject();
+  } else if (choice === "granted") {
     loadGA4();
     hide();
   } else if (choice === "denied") {

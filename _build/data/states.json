@@ -175,7 +175,7 @@
     "teen_url": "https://dmv.alaska.gov/credential-services/instruction-permit/",
     "out_of_state_permit": null,
     "out_of_state_permit_url": null,
-    "curfew": "You may not drive between 1:00 & 5:00 a.m.",
+    "curfew": "No driving between 1:00 a.m. and 5:00 a.m. unless a licensed driver who is at least 21 is with you, or the trip is to or from work or within the scope of employment by the most direct route.",
     "curfew_url": "https://dmv.alaska.gov/credential-services/provisional-license/",
     "passengers": "A provisional license holder may not carry passengers under 21, except siblings.",
     "passengers_url": "https://dmv.alaska.gov/credential-services/provisional-license/",
@@ -711,7 +711,7 @@
     "teen_url": "https://portal.ct.gov/dmv/licenses-permits-ids/teen-drivers-license",
     "out_of_state_permit": "A nonresident who is at least 16 may drive in Connecticut with an out-of-state learner's permit, but that permit cannot be transferred into a Connecticut permit.",
     "out_of_state_permit_url": "https://portal.ct.gov/dmv/licenses-permits-ids/teen-drivers-license",
-    "curfew": "Until the driver's eighteenth birthday , they may not drive between hours of 11 p.m. - 5 a.m.",
+    "curfew": "Until the eighteenth birthday, no driving between 11 p.m. and 5 a.m. unless for employment, school (including school activities as the DMV page details), a medical necessity, or a religious activity, or when a licensed parent/guardian or qualified trainer is with the driver.",
     "curfew_url": "https://portal.ct.gov/dmv/licenses-permits-ids/teen-drivers-license/driver-restrictions-teens",
     "passengers": "First six months: only a parent, legal guardian, driving instructor, or qualified trainer",
     "passengers_url": "https://portal.ct.gov/dmv/licenses-permits-ids/teen-drivers-license/driver-restrictions-teens",
@@ -979,6 +979,11 @@
         "title": "Official Florida driver license handbook",
         "url": "https://www.flhsmv.gov/pdf/handbooks/englishdriverhandbook.pdf",
         "publisher": "Florida Highway Safety and Motor Vehicles"
+      },
+      {
+        "title": "Florida Statutes s. 322.16",
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0322/Sections/0322.16.html",
+        "publisher": "Florida Legislature"
       }
     ],
     "agency_home": "https://www.flhsmv.gov/",
@@ -1005,12 +1010,12 @@
     "real_id_url": "https://www.flhsmv.gov/driver-licenses-id-cards/what-to-bring/",
     "transfer_summary": "A new resident must get a Florida driver license within 30 days of establishing residency. The new-resident page does not say whether the knowledge or driving test is waived.",
     "transfer_url": "https://www.flhsmv.gov/new-resident/",
-    "teen_summary": "These laws outline limits and restrictions for new drivers ages 15 through 17.",
+    "teen_summary": "Florida graduated rules for drivers ages 15 through 17 include learner daylight limits and age 16/17 night restrictions with work and adult-accompaniment exceptions under s. 322.16, F.S.",
     "teen_url": "https://www.flhsmv.gov/driver-licenses-id-cards/licensing-requirements-teens-graduated-driver-license-laws-driving-curfews/",
     "out_of_state_permit": null,
     "out_of_state_permit_url": null,
-    "curfew": "Driving is only allowed between 6 a.m. and 11 p.m.",
-    "curfew_url": "https://www.flhsmv.gov/driver-licenses-id-cards/licensing-requirements-teens-graduated-driver-license-laws-driving-curfews/",
+    "curfew": "With a Class E license at age 16, no driving from 11 p.m. to 6 a.m. unless going directly to or from work or accompanied by a licensed driver age 21 or older. At age 17, no driving from 1 a.m. to 5 a.m. unless going directly to or from work or accompanied by a licensed driver age 21 or older.",
+    "curfew_url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0322/Sections/0322.16.html",
     "passengers": null,
     "passengers_url": null,
     "fees": [
@@ -1070,12 +1075,16 @@
         "url": "https://www.flhsmv.gov/driver-licenses-id-cards/licensing-requirements-teens-graduated-driver-license-laws-driving-curfews/"
       },
       {
-        "text": "Driving is only allowed between 6 a.m. and 11 p.m.",
-        "url": "https://www.flhsmv.gov/driver-licenses-id-cards/licensing-requirements-teens-graduated-driver-license-laws-driving-curfews/"
+        "text": "Learner's license: daylight hours only for the first three months; after three months, until 10 p.m.; always accompanied by a licensed driver age 21 or older in the closest seat to the right of the driver.",
+        "url": "https://www.flhsmv.gov/pdf/handbooks/englishdriverhandbook.pdf"
       },
       {
-        "text": "Driving is only allowed between 5 a.m. and 1 a.m",
-        "url": "https://www.flhsmv.gov/driver-licenses-id-cards/licensing-requirements-teens-graduated-driver-license-laws-driving-curfews/"
+        "text": "Age 16 with a Class E license: no driving from 11 p.m. to 6 a.m. unless going directly to or from work or accompanied by a licensed driver age 21 or older.",
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0322/Sections/0322.16.html"
+      },
+      {
+        "text": "Age 17 with a Class E license: no driving from 1 a.m. to 5 a.m. unless going directly to or from work or accompanied by a licensed driver age 21 or older.",
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0300-0399/0322/Sections/0322.16.html"
       }
     ]
   },
@@ -2451,9 +2460,9 @@
     "teen_url": "https://www.michigan.gov/sos/license-id/new-drivers-under-18",
     "out_of_state_permit": null,
     "out_of_state_permit_url": null,
-    "curfew": "Shall not operate a motor vehicle between 10 p.m. and 5 a.m. except when:",
+    "curfew": "Level 2 drivers may not drive between 10 p.m. and 5 a.m. except when driving to or from or in the course of employment; driving to or from an authorized activity; or with a parent, legal guardian, or adult licensed driver age 21 or older.",
     "curfew_url": "https://www.michigan.gov/sos/faqs/license-and-id/drivers-under-18",
-    "passengers": "Shall not operate a motor vehicle at any time with more than 1 passenger in the vehicle who is younger than 21 years of age except:",
+    "passengers": "Level 2 drivers may not carry more than one passenger younger than 21 except immediate family members, or when driving to or from or in the course of employment, or when a parent/legal guardian or adult licensed driver age 21 or older is in the vehicle.",
     "passengers_url": "https://www.michigan.gov/sos/faqs/license-and-id/drivers-under-18",
     "fees": [
       {
