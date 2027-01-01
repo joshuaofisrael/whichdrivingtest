@@ -35,8 +35,6 @@ ADSENSE_ADS_TXT = "google.com, pub-5681559774142917, DIRECT, f08c47fec0942fa0"
 LASTMOD_OVERRIDES = {
     "guides/permit-holding-period/": "2026-11-18",
     "wyoming/transfer/": "2026-11-19",
-    "privacy/": "2026-11-19",
-    "ad-disclosure/": "2026-11-19",
     # Alabama permit refresh and road-test upgrade, 20 Nov 2026.
     "alabama/": "2026-11-20",
     "alabama/permit/": "2026-11-20",
@@ -46,7 +44,6 @@ LASTMOD_OVERRIDES = {
     "alabama/fees/": "2026-11-20",
     "alabama/real-id/": "2026-11-20",
     "guides/learner-permit-ages/": "2026-11-20",
-    "guides/teen-licensing/": "2026-11-20",
     "guides/road-test-automatic-fails/": "2026-11-20",
     "guides/permit-test-questions-by-state/": "2026-11-19",
     "": "2026-11-21",
@@ -54,10 +51,21 @@ LASTMOD_OVERRIDES = {
     # License-transfer deadline check, 21 Nov 2026.
     "guides/": "2026-11-21",
     "guides/license-transfer-deadlines/": "2026-11-21",
-    "alaska/teen/": "2026-11-21",
     "ohio/": "2026-11-21",
     "ohio/transfer/": "2026-11-21",
     "texas/transfer/": "2026-11-21",
     "west-virginia/": "2026-11-21",
     "west-virginia/transfer/": "2026-11-21",
+    # Florida age 16/17 curfew correction against handbook + s. 322.16, 1 Jan 2027.
+    # Sampled state night-rule exception fixes and privacy/ad/image policy alignment same day.
+    "florida/teen/": "2027-01-01",
+    "florida/": "2027-01-01",
+    "guides/teen-licensing/": "2027-01-01",
+    "michigan/teen/": "2027-01-01",
+    "connecticut/teen/": "2027-01-01",
+    "alaska/teen/": "2027-01-01",
+    "privacy/": "2027-01-01",
+    "ad-disclosure/": "2027-01-01",
+    "image-policy/": "2027-01-01",
+    "about/": "2027-01-01",
 }

@@ -292,6 +292,7 @@ def consent_banner():
         '<div id="consent-banner" class="consent" role="region" aria-label="Cookie settings" hidden>'
         '<p id="consent-title"><strong>Cookie settings</strong></p>'
         "<p>Cloudflare Web Analytics loads without cookies. Google Analytics 4 stays off unless you accept. "
+        "Reject and Global Privacy Control keep analytics off. "
         '<a href="/privacy/#cookies">Privacy</a></p>'
         '<p class="consent-actions"><button type="button" id="consent-accept">Accept</button> '
         '<button type="button" id="consent-reject">Reject</button></p>'
