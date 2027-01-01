@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://whichdrivingtest.com/guides/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://whichdrivingtest.com/guides/how-to-use/</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://whichdrivingtest.com/guides/learner-permit-ages/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://whichdrivingtest.com/guides/teen-licensing/</loc>
@@ -45,8 +45,24 @@
     <lastmod>2026-11-21</lastmod>
   </url>
   <url>
+    <loc>https://whichdrivingtest.com/guides/failed-driving-test-retakes/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://whichdrivingtest.com/guides/road-test-day-checklist/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://whichdrivingtest.com/guides/parental-consent-teen-permit/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
     <loc>https://whichdrivingtest.com/about/</loc>
     <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://whichdrivingtest.com/editorial-policy/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://whichdrivingtest.com/methodology/</loc>
@@ -374,7 +390,7 @@
   </url>
   <url>
     <loc>https://whichdrivingtest.com/indiana/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://whichdrivingtest.com/indiana/permit/</loc>
@@ -386,7 +402,7 @@
   </url>
   <url>
     <loc>https://whichdrivingtest.com/indiana/road-test/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://whichdrivingtest.com/indiana/real-id/</loc>
@@ -442,7 +458,7 @@
   </url>
   <url>
     <loc>https://whichdrivingtest.com/kentucky/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://whichdrivingtest.com/kentucky/road-test/</loc>
@@ -454,11 +470,15 @@
   </url>
   <url>
     <loc>https://whichdrivingtest.com/louisiana/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://whichdrivingtest.com/louisiana/permit/</loc>
     <lastmod>2026-11-16</lastmod>
+  </url>
+  <url>
+    <loc>https://whichdrivingtest.com/louisiana/road-test/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://whichdrivingtest.com/louisiana/teen/</loc>
@@ -1210,7 +1230,7 @@
   </url>
   <url>
     <loc>https://whichdrivingtest.com/wyoming/permit/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://whichdrivingtest.com/wyoming/road-test/</loc>
